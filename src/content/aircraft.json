@@ -407,5 +407,23 @@
         "value": "FPV 训练"
       }
     ]
+  },
+  {
+    "slug": "kf-2pr2-auto",
+    "code": "KF-2 Pr.2-AUTO",
+    "name": "自动化测试二期",
+    "nameEn": "",
+    "category": "固定翼",
+    "role": "自动化测试二期 改进型通用机体",
+    "status": "已损失",
+    "year": 2026,
+    "tagline": "自动化测试二期",
+    "summary": "自动化测试二期 ：固定翼自动化航线测试与自动起降",
+    "art": "fixed",
+    "hue": 200,
+    "specs": [],
+    "highlights": [],
+    "story": [],
+    "flightLog": []
   }
 ]
