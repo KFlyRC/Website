@@ -1,0 +1,144 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+import { competitions, competitionsByYear, competitionYears } from '../../data/competitions';
+
+const raceCount = competitions.filter((c) => c.kind === '赛事' && c.status === '已参赛').length;
+const milestoneCount = competitions.filter((c) => c.kind === '里程碑').length;
+
+const statusStyle: Record<string, string> = {
+  已完成: 'border-emerald-400/30 bg-emerald-400/10 text-emerald-300',
+  已参赛: 'border-brass/30 bg-brass/10 text-brass',
+  目标: 'border-accent/30 bg-accent/10 text-accent',
+};
+
+const levelStyle: Record<string, string> = {
+  国家级: 'border-brass/30 bg-brass/10 text-brass',
+  校级: 'border-accent/30 bg-accent/10 text-accent',
+  队内: 'border-line bg-white/5 text-mist',
+};
+---
+
+<BaseLayout
+  title="赛事与里程碑"
+  description="SADF 空飞研究航模队赛事记录：2026 CUADC 限时载运空投参赛、2027 赛季目标，以及注册答辩、合并改组、首次成功试飞与百团大绽等里程碑。"
+>
+  <PageHero
+    eyebrow="RACES & MILESTONES · 赛事与里程碑"
+    title="第一次国赛，我们输了。"
+    description="2026 年 CUADC 因指挥混乱失利。我们没有把这条记录删掉——它现在是 2027 赛季的第一条备赛要求。"
+    crumb="赛事"
+  >
+    <div class="mt-8 grid max-w-2xl grid-cols-3 divide-x divide-line/60 border-y border-line/60 py-5">
+      {
+        [
+          ['国赛经历', `${raceCount}`, '次'],
+          ['里程碑', `${milestoneCount}`, '项'],
+          ['目标赛季', '2027', '年'],
+        ].map(([k, v, u]) => (
+          <div class="px-4 first:pl-0">
+            <p class="font-mono text-[9px] uppercase tracking-[0.16em] text-dim">{k}</p>
+            <p class="mt-2 text-2xl font-medium text-fog">
+              {v}<span class="ml-1 font-mono text-[10px] text-mist">{u}</span>
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </PageHero>
+
+  <section class="container-sadf py-14 sm:py-20">
+    <div class="space-y-16">
+      {
+        competitionYears.map((year) => (
+          <div class="grid gap-8 lg:grid-cols-[12rem_1fr] lg:gap-14">
+            <div class="lg:sticky lg:top-28 lg:self-start" data-reveal>
+              <p class="font-mono text-4xl tracking-tight text-fog sm:text-5xl">{year}</p>
+              <p class="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-dim">
+                {competitionsByYear[year].length} ENTRIES
+              </p>
+              <span class="mt-5 block h-px w-16 bg-accent/40"></span>
+            </div>
+
+            <div class="space-y-4">
+              {competitionsByYear[year].map((h, i) => (
+                <article
+                  class="group panel relative overflow-hidden p-6 transition-colors hover:border-accent/40"
+                  data-reveal
+                  style={`--reveal-delay:${i * 60}ms`}
+                >
+                  <div class="flex flex-wrap items-start justify-between gap-4">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class:list={['rounded-full border px-2.5 py-1 text-[11px]', statusStyle[h.status]]}>
+                        {h.status}
+                      </span>
+                      <span class={`rounded-full border px-2.5 py-1 text-[11px] ${levelStyle[h.level]}`}>
+                        {h.level}
+                      </span>
+                      <span class="font-mono text-[9px] uppercase tracking-[0.16em] text-dim">
+                        {h.kind}
+                      </span>
+                    </div>
+                    <span class="font-mono text-[10px] tracking-[0.14em] text-dim">{h.date}</span>
+                  </div>
+
+                  <h2 class="mt-4 text-base font-medium leading-snug text-fog sm:text-lg">
+                    {h.name}
+                  </h2>
+
+                  <div class="mt-3 flex flex-wrap gap-2">
+                    {h.tasks.map((p) => (
+                      <span class="rounded-md border border-line/70 bg-ink-950/40 px-2 py-1 font-mono text-[10px] tracking-[0.06em] text-mist">
+                        {p}
+                      </span>
+                    ))}
+                  </div>
+
+                  <p class="mt-4 border-l border-accent/30 pl-3 text-[13px] leading-relaxed text-mist">
+                    {h.note}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="container-sadf pb-16">
+    <div class="panel relative overflow-hidden p-8 sm:p-12">
+      <div class="pointer-events-none absolute inset-0 bp-grid opacity-40"></div>
+      <div class="relative grid gap-8 lg:grid-cols-[1fr_1.2fr] lg:items-center">
+        <div>
+          <p class="mono-label">THE ARENA</p>
+          <h2 class="mt-4 text-2xl font-medium tracking-tight text-fog">我们在什么赛道上？</h2>
+          <p class="mt-3 max-w-md text-sm leading-relaxed text-mist">
+            核心方向是 CUADC 限时载运空投：在有限时间内完成尽可能多的载运循环，
+            考验总体设计、结构强度、动力匹配与现场指挥。
+          </p>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          {
+            [
+              ['CUADC', '中国大学生飞行器设计创新大赛', '限时载运空投。2026 年首次参赛，2027 年重新组队。'],
+              ['2027', '下一年，把流程做扎实', '指挥链、备赛计划、试飞科目——先把可控的部分做到位。'],
+            ].map(([code, name, desc]) => (
+              <div class="rounded-xl border border-line/70 bg-ink-950/40 p-5">
+                <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-accent/80">{code}</p>
+                <p class="mt-2 text-sm font-medium text-fog">{name}</p>
+                <p class="mt-2 text-[12px] leading-relaxed text-mist">{desc}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner
+    title="下一次，把失败留在 2026。"
+    description="2027 赛季重新组队。需要设计、制作、飞手、物资与记录——如果你愿意把一件事做到底，来。"
+  />
+</BaseLayout>

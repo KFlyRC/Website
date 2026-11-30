@@ -1,0 +1,131 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import AircraftCard from '../../components/AircraftCard.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+import { aircrafts, categories } from '../../data/aircraft';
+
+const counts = aircrafts.reduce<Record<string, number>>((acc, a) => {
+  acc[a.category] = (acc[a.category] ?? 0) + 1;
+  return acc;
+}, {});
+---
+
+<BaseLayout
+  title="飞行器档案"
+  description="SADF 机型档案：空飞一号、翔隼改、一型飞翼、二型飞翼与穿越机。每架飞机都有翼展、布局、动力组、试飞记录与设计复盘。"
+>
+  <PageHero
+    eyebrow="THE FLEET · 机型档案"
+    title="五架飞机，五次试飞。"
+    description="从第一架空中解体的 KT 板机，到两次迭代的飞翼。点开任意一架，查看它的参数、设计取舍与真实试飞记录。"
+    crumb="飞行器"
+  >
+    <div class="mt-8 flex flex-wrap gap-2">
+      <span class="chip !border-emerald-400/30 !bg-emerald-400/10 !text-emerald-300">{aircrafts.filter((a) => a.status === '在役').length} 架在役</span>
+      <span class="chip !border-rose-400/30 !bg-rose-400/10 !text-rose-300">{aircrafts.filter((a) => a.status === '已损失').length} 架已损失</span>
+      {aircrafts.some((a) => a.status === '方案中') && (
+        <span class="chip">{aircrafts.filter((a) => a.status === '方案中').length} 架方案中</span>
+      )}
+      <span class="chip">共 {aircrafts.length} 架</span>
+    </div>
+  </PageHero>
+
+  <section class="container-sadf py-14 sm:py-20">
+    <div class="flex flex-wrap items-center gap-2" data-reveal>
+      <button
+        type="button"
+        class="filter-btn is-active rounded-full border border-accent/50 bg-accent/10 px-4 py-2 font-mono text-[12px] tracking-[0.08em] text-accent transition-colors"
+        data-filter="all"
+      >
+        全部 <span class="ml-1 text-[10px] opacity-70">{aircrafts.length}</span>
+      </button>
+      {
+        categories.map((c) => (
+          <button
+            type="button"
+            class="filter-btn rounded-full border border-line px-4 py-2 font-mono text-[12px] tracking-[0.08em] text-mist transition-colors hover:border-accent/40 hover:text-fog"
+            data-filter={c}
+          >
+            {c} <span class="ml-1 text-[10px] opacity-70">{counts[c] ?? 0}</span>
+          </button>
+        ))
+      }
+      <span id="filter-count" class="ml-auto hidden font-mono text-[10px] uppercase tracking-[0.16em] text-dim sm:block">
+        SHOWING {aircrafts.length} / {aircrafts.length}
+      </span>
+    </div>
+
+    <div id="fleet-grid" class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        aircrafts.map((a, i) => (
+          <div data-item data-category={a.category} data-reveal style={`--reveal-delay:${(i % 3) * 70}ms`}>
+            <AircraftCard aircraft={a} index={i} />
+          </div>
+        ))
+      }
+    </div>
+
+    <p id="fleet-empty" class="hidden py-20 text-center text-sm text-mist">这个分类下暂时没有机型。</p>
+  </section>
+
+  <section class="container-sadf pb-16">
+    <div class="panel grid gap-8 p-8 sm:p-10 lg:grid-cols-3">
+      <div class="lg:col-span-1">
+        <p class="mono-label">READ THE SPECS</p>
+        <h2 class="mt-4 text-xl font-medium text-fog">参数表怎么看？</h2>
+      </div>
+      <div class="grid gap-6 sm:grid-cols-2 lg:col-span-2">
+        {
+          [
+            ['翼展 / 布局', '决定展弦比、盘旋半径，也决定它是不是一条飞翼。'],
+            ['动力组 / 螺旋桨', '推重比与反扭的直接来源，也是炸机复盘的高发区。'],
+            ['材料 / 工艺', 'KT 板、3D 打印翼肋、纸蒙皮环氧——决定了能不能复制。'],
+            ['待补录', '没有实测数据就不编。试飞之后，参数会补上来。'],
+          ].map(([t, d]) => (
+            <div class="border-t border-line/60 pt-4">
+              <p class="text-sm font-medium text-fog">{t}</p>
+              <p class="mt-1.5 text-[13px] leading-relaxed text-mist">{d}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner
+    title="想亲手设计下一架飞机？"
+    description="从翼型到首飞，SADF 的每个环节都对新队员开放。你不必先会造飞机，只需要先愿意学。"
+  />
+</BaseLayout>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+  const items = document.querySelectorAll<HTMLElement>('[data-item]');
+  const counter = document.getElementById('filter-count');
+  const empty = document.getElementById('fleet-empty');
+
+  const applyFilter = (filter: string) => {
+    let visible = 0;
+    items.forEach((item) => {
+      const match = filter === 'all' || item.dataset.category === filter;
+      item.hidden = !match;
+      if (match) visible++;
+    });
+    buttons.forEach((btn) => {
+      const active = btn.dataset.filter === filter;
+      btn.classList.toggle('is-active', active);
+      btn.classList.toggle('border-accent/50', active);
+      btn.classList.toggle('bg-accent/10', active);
+      btn.classList.toggle('text-accent', active);
+      btn.classList.toggle('border-line', !active);
+      btn.classList.toggle('text-mist', !active);
+    });
+    if (counter) counter.textContent = `SHOWING ${visible} / ${items.length}`;
+    if (empty) empty.hidden = visible !== 0;
+  };
+
+  buttons.forEach((btn) =>
+    btn.addEventListener('click', () => applyFilter(btn.dataset.filter ?? 'all')),
+  );
+</script>

@@ -1,0 +1,30 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+pnpm-debug.log*
+
+# environment
+.env
+.env.production
+.env.local
+.env.*.local
+
+# Vercel
+.vercel/
+
+# 原始素材：体积大且含第三方版权资料，不进入仓库
+素材/
+
+# editor / os
+.DS_Store
+.vscode/
+.idea/
+
+# CMS local backups
+.cms-backups/

@@ -1,0 +1,283 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+import { site } from '../../data/site';
+import { log } from '../../data/log';
+
+const timeline = [
+  {
+    year: '2025.09',
+    title: '一张纸上的成立',
+    en: 'FOUNDED',
+    text: '9 月 27 日，空飞研究社成立。起点是晚自习时一次偶然的书面想法：希望每个对飞行器感兴趣的人，都能设计并制作出属于自己的航模——没有场地、没有设备、没有先例。',
+  },
+  {
+    year: '2026.03',
+    title: '不惜一切代价建社',
+    en: 'THE SECOND MEETING',
+    text: '3 月 14 日第二次集体会议，提出"不惜一切代价建社"并一致通过；同时决定从无到有制作第一架试制机，分配了首批部门职务。',
+  },
+  {
+    year: '2026.04',
+    title: '注册被驳回，转战 CUADC',
+    en: 'REJECTED',
+    text: '4 月 11 日，注册申请因担责问题被驳回。同一天，队伍决定孤注一掷，直接把参与 CUADC 赛事作为目标。',
+  },
+  {
+    year: '2026.04',
+    title: '空飞一号首飞，然后解体',
+    en: 'FIRST CUT',
+    text: '4 月 26 日，第一架自己设计的 KT 板飞机试飞，在空中解体。热熔胶过量与机翼强度不足，成为二号机的第一条设计约束。',
+  },
+  {
+    year: '2026.06',
+    title: '翔隼改：第一次真正飞起来',
+    en: 'FIRST SUCCESS',
+    text: '6 月 12 日，翔隼改首飞成功并完成盘旋通场，同时首次搭载图传。日志写："达成成就：征服天空！"',
+  },
+  {
+    year: '2026.06',
+    title: '第一次飞控飞行',
+    en: 'FIRST FLIGHT CONTROLLER',
+    text: '6 月 28 日，陈廷轩完成队内第一次成功的有飞控飞行。飞翼 KF-1WING 的两条舵效结论，直接进入二型设计。',
+  },
+  {
+    year: '2026.08',
+    title: '合并 Cobot，分设社团与航模队',
+    en: 'MERGE & SPLIT',
+    text: '8 月 26 日，空飞研究社与没有旧社员留存的 Cobot 协作机器人合并；此后分为 Cobot 协作机器人社团与空飞研究航模队，并行运作，成为辽科大唯一一支航模队。',
+  },
+  {
+    year: '2026.09',
+    title: '注册答辩成功',
+    en: 'REGISTERED',
+    text: '9 月 23 日，陈廷轩代表社团完成注册答辩，获得大成功。从被驳回走到这一天，用了将近一年。',
+  },
+  {
+    year: '2026.10',
+    title: '百团大绽，第一次公开表演',
+    en: 'FIRST SHOW',
+    text: '10 月 20 日，熊良玉组织航模队参加百团大绽。这是这支队伍第一次在操场上被看见。',
+  },
+];
+
+const principles = [
+  {
+    n: '01',
+    title: '崇尚科学',
+    text: '参数不是拍脑袋定的。翼展、翼载荷、动力组，每一项都要能解释为什么。',
+  },
+  {
+    n: '02',
+    title: '勇于探索',
+    text: '从 KT 板到飞翼，从目视到图传，从固定翼到穿越机。不会就学，坏了就修。',
+  },
+  {
+    n: '03',
+    title: '安全为先',
+    text: '试飞规范、设备月检、空域查询。飞机可以摔，人和场地不能出事。',
+  },
+  {
+    n: '04',
+    title: '集体决策',
+    text: '重大事项由集体民主会议公开表决，少数服从多数。队伍的方向，不由一个人决定。',
+  },
+];
+
+const capabilities = [
+  ['KT 板制作', '热切、胶接、碳棒加强、纤维胶带。用最便宜的材料，把第一架飞机做出来。'],
+  ['3D 打印与纸蒙皮', '3D 打印翼肋、纸蒙皮环氧、轻量化结构。把复杂曲面变成能复制的零件。'],
+  ['开源飞控与图传', 'Pix 2.4.8、OpenTX / EdgeTX、模拟器与图传链路。让飞机知道自己在哪。'],
+  ['外场试飞与复盘', '检查单、飞行数据、炸机复盘。每次失败都要留下下一条设计约束。'],
+];
+---
+
+<BaseLayout
+  title="关于我们"
+  description="SADF 空飞研究航模队：2025 年 9 月 27 日成立于辽宁科技大学。从晚自习的一张纸开始，自己设计、自己制作、自己试飞。"
+>
+  <PageHero
+    eyebrow="ABOUT SADF · 关于我们"
+    title="从晚自习的一张纸，到辽科大唯一一支航模队。"
+    description="2025 年 9 月 27 日，空飞研究社成立。没有场地、没有设备、没有先例，只有一群想把飞机真正做出来的人。"
+    crumb="关于"
+  />
+
+  <!-- ORIGIN -->
+  <section class="container-sadf pt-14 sm:pt-20">
+    <div class="panel relative overflow-hidden" data-reveal>
+      <div class="pointer-events-none absolute inset-0 bp-grid opacity-50"></div>
+      <div class="pointer-events-none absolute -right-24 -top-32 size-[30rem] radial-glow opacity-60"></div>
+      <div class="relative grid gap-8 p-8 sm:p-12 lg:grid-cols-[13rem_1fr] lg:gap-14">
+        <div>
+          <p class="mono-label flex items-center gap-3">
+            <span class="h-px w-8 bg-accent/60"></span>
+            ORIGIN · 由来
+          </p>
+          <p class="mt-4 font-mono text-[10px] uppercase leading-relaxed tracking-[0.18em] text-dim">
+            EST. 2025.09.27<br />
+            ANSHAN · LIAONING
+          </p>
+        </div>
+
+        <div>
+          <blockquote class="display text-[clamp(1.45rem,3.1vw,2.25rem)] leading-[1.5] text-fog">
+            “{site.mission}”
+          </blockquote>
+          <p class="mt-6 max-w-2xl text-sm leading-relaxed text-mist">
+            这句话最早出现在晚自习的一张纸上。2025 年 9 月 27 日，它变成了一支队伍：没有场地、没有设备，
+            只有一群愿意从零开始把飞机做出来的人。今天，空飞研究社仍然用同一句话回答“我们为什么在这里”。
+          </p>
+          <p class="mt-3 font-mono text-[10px] uppercase tracking-[0.16em] text-accent/70">
+            {site.missionNote}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="container-sadf py-16 sm:py-24">
+    <div class="grid gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
+      <div>
+        <p class="mono-label" data-reveal>WHO WE ARE</p>
+        <h2 class="display mt-5 text-[clamp(1.8rem,3.6vw,2.6rem)] text-fog" data-reveal>
+          我们不只做模型，我们做一架完整的飞机。
+        </h2>
+
+        <div class="prose-sadf mt-8 max-w-2xl" data-reveal style="--reveal-delay:80ms">
+          <p>
+            SADF（{site.fullName}，简称{site.clubName} / {site.teamName}）成立于 {site.founded} 年，
+            是{site.school}的一支学生航模队。我们的日常不是“玩模型”，而是把一架飞机从想法、图纸、
+            材料、结构、动力、飞控一路做到外场试飞。
+          </p>
+          <p>
+            2026 年 4 月 26 日，第一架自己设计的飞机在空中解体。两个月后，翔隼改完成第一次成功试飞；
+            又过了半个月，飞翼完成了队内第一次飞控飞行。失败没有被藏起来，它变成了日志里的一条记录，
+            也变成了下一架飞机的设计约束。
+          </p>
+          <p>
+            2026 年 8 月 26 日，空飞研究社与 Cobot 协作机器人合并；此后分为 Cobot 协作机器人社团与空飞研究航模队，并行运作，成为辽科大唯一一支航模队。
+            9 月 23 日，注册答辩通过。10 月 20 日，我们在百团大绽完成了第一次公开表演。
+          </p>
+          <p>
+            队里没有“只会画图”的人，也没有“只会飞”的人。设计员要能上手热切 KT 板，
+            飞手要能说清楚飞机为什么右盘旋困难。我们希望每个人都能理解整架飞机，而不只是自己那一小块。
+          </p>
+        </div>
+      </div>
+
+      <aside class="lg:pt-16" data-reveal style="--reveal-delay:140ms">
+        <div class="panel overflow-hidden">
+          <div class="border-b border-line/70 px-6 py-4">
+            <p class="mono-label">FACT SHEET</p>
+          </div>
+          <dl class="divide-y divide-line/60 text-sm">
+            {
+              [
+                ['成立日期', '2025.09.27'],
+                ['社团性质', '学术科技类'],
+                ['所在学校', site.school],
+                ['组织架构', '3 个部门 · 2 个小组'],
+                ['机型档案', '5 架'],
+                ['历史日志', `${log.length} 条`],
+                ['工作室', '明理楼 34 号 302'],
+              ].map(([k, v]) => (
+                <div class="flex items-start justify-between gap-6 px-6 py-4">
+                  <dt class="shrink-0 font-mono text-[10px] uppercase tracking-[0.16em] text-dim">{k}</dt>
+                  <dd class="text-right text-[13px] text-fog">{v}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+
+        <div class="mt-6 rounded-xl border border-accent/20 bg-accent/[0.04] p-5">
+          <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-accent/80">OUR ONE-LINER</p>
+          <p class="mt-3 text-lg font-medium leading-snug text-fog">
+            “先让它飞起来，再让它飞得更好。”
+          </p>
+          <p class="mt-2 text-xs text-mist">—— 我们做事的方式</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="relative overflow-hidden border-y border-line/60 py-16 sm:py-24">
+    <div class="pointer-events-none absolute inset-0 bp-grid opacity-50"></div>
+    <div class="container-sadf relative">
+      <SectionHeading
+        eyebrow="02 / HISTORY"
+        title="一年，从一张纸到一支校队。"
+        description="每一个节点都有日期、有名字、有代价。完整记录在历史日志里。"
+        href="/news#chronicle"
+        linkLabel="打开历史日志"
+      />
+
+      <div class="mt-14">
+        {
+          timeline.map((item, i) => (
+            <div class="group grid gap-4 border-t border-line/60 py-8 sm:grid-cols-[7rem_1.5rem_1fr] sm:gap-6" data-reveal style={`--reveal-delay:${(i % 3) * 60}ms`}>
+              <div class="flex items-baseline gap-3 sm:block">
+                <p class="font-mono text-xl tracking-[0.08em] text-fog">{item.year}</p>
+                <p class="mt-1 font-mono text-[9px] uppercase tracking-[0.16em] text-dim">{item.en}</p>
+              </div>
+
+              <div class="relative hidden sm:block">
+                <span class="absolute left-1/2 top-2 size-2 -translate-x-1/2 rotate-45 border border-accent/50 bg-ink-950 transition-colors group-hover:bg-accent"></span>
+                <span class="absolute left-1/2 top-6 h-[calc(100%+2rem)] w-px -translate-x-1/2 bg-line/70"></span>
+              </div>
+
+              <div class="max-w-2xl">
+                <h3 class="text-lg font-medium text-fog transition-colors group-hover:text-accent">{item.title}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-mist">{item.text}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- PRINCIPLES -->
+  <section class="container-sadf py-16 sm:py-24">
+    <SectionHeading
+      eyebrow="03 / HOW WE THINK"
+      title="写在章程里的四句话。"
+      description="自由、平等、博爱、互助、团结；崇尚科学、勇于探索、安全为先。"
+    />
+
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        principles.map((p, i) => (
+          <div class="panel group relative overflow-hidden p-7 transition-colors hover:border-accent/40" data-reveal style={`--reveal-delay:${i * 80}ms`}>
+            <div class="pointer-events-none absolute -right-10 -top-10 size-32 radial-glow opacity-0 transition-opacity group-hover:opacity-100"></div>
+            <span class="font-mono text-[11px] tracking-[0.18em] text-accent/70">{p.n}</span>
+            <h3 class="mt-8 text-lg font-medium text-fog">{p.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-mist">{p.text}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line/70 bg-line/50 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        capabilities.map(([t, d], i) => (
+          <div class="bg-ink-900/70 p-6" data-reveal style={`--reveal-delay:${i * 70}ms`}>
+            <p class="font-mono text-[9px] uppercase tracking-[0.18em] text-dim">CAPABILITY 0{i + 1}</p>
+            <h3 class="mt-3 text-base text-fog">{t}</h3>
+            <p class="mt-2 text-[13px] leading-relaxed text-mist">{d}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <CtaBanner
+    title="想参与下一架飞机的诞生吗？"
+    description="不管来自哪个专业，只要你愿意为一个具体的工程问题反复试到它成立，空飞研究航模队都有你的位置。"
+  />
+</BaseLayout>

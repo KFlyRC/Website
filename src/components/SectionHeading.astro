@@ -1,0 +1,55 @@
+---
+type Props = {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  href?: string;
+  linkLabel?: string;
+  class?: string;
+};
+
+const {
+  eyebrow,
+  title,
+  description,
+  href,
+  linkLabel = 'View all',
+  class: className = '',
+} = Astro.props;
+---
+
+<div class:list={['flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between', className]}>
+  <div data-reveal>
+    {
+      eyebrow && (
+        <p class="mono-label flex items-center gap-3">
+          <span class="h-px w-8 bg-accent/60"></span>
+          {eyebrow}
+        </p>
+      )
+    }
+    <h2 class="display mt-4 text-balance text-[clamp(1.9rem,4vw,2.9rem)] text-fog">{title}</h2>
+    {
+      description && (
+        <p class="mt-4 max-w-xl text-sm leading-relaxed text-mist">{description}</p>
+      )
+    }
+  </div>
+
+  {
+    href && (
+      <a href={href} class="link-arrow shrink-0" data-reveal>
+        {linkLabel}
+        <svg viewBox="0 0 16 16" class="size-3.5" fill="none" aria-hidden="true">
+          <path
+            d="M3 8h10M9 4l4 4-4 4"
+            stroke="currentColor"
+            stroke-width="1.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </a>
+    )
+  }
+</div>

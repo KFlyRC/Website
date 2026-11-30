@@ -1,0 +1,110 @@
+---
+export const prerender = false;
+
+import { authRequired, isAuthenticated } from '../../lib/cms/auth';
+import { cmsStorage } from '../../lib/cms/config';
+import '../../../cms/ui/app.css';
+
+if (!(await isAuthenticated(Astro.cookies))) {
+  return Astro.redirect('/cms/login', 302);
+}
+
+const online = cmsStorage === 'github';
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>SADF · 内容编辑器</title>
+    <link rel="icon" href="/favicon.png" />
+  </head>
+  <body data-cms-mode={online ? 'github' : 'local'}>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <img src="/favicon.png" alt="SADF" />
+          <div>
+            <strong>SADF</strong>
+            <span>Content Studio</span>
+          </div>
+        </div>
+        <div class="sidebar-note">
+          {online ? '线上编辑 · 保存后自动重新部署' : '本地编辑 · 仅开发模式'}
+        </div>
+        <nav class="nav" id="nav" aria-label="内容分类"></nav>
+        <div class="sidebar-foot">
+          <p>
+            {
+              online ? (
+                <>
+                  保存会提交到 <code>GitHub</code> 仓库，Vercel 随即重新构建；旧版本可在
+                  Git 历史中找回。
+                </>
+              ) : (
+                <>
+                  修改直接写入 <code>src/content/*.json</code>，旧版本自动备份到
+                  <code>.cms-backups/</code>。
+                </>
+              )
+            }
+          </p>
+          <p class="save-state" id="save-state">加载中…</p>
+          {authRequired() && <button class="btn logout" id="btn-logout" type="button">退出登录</button>}
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div class="title-block">
+            <p class="eyebrow" id="col-en">CONTENT</p>
+            <h1 id="col-title">内容编辑器</h1>
+            <p class="hint" id="col-hint"></p>
+          </div>
+          <div class="actions">
+            <button class="btn" id="btn-preview" type="button">预览</button>
+            <button class="btn" id="btn-revert" type="button" disabled>撤销修改</button>
+            <button class="btn primary" id="btn-save" type="button" disabled>保存</button>
+          </div>
+        </header>
+
+        <div class="workspace" id="workspace">
+          <section class="list-pane" id="list-pane">
+            <div class="list-toolbar">
+              <input id="search" type="search" placeholder="搜索当前列表…" autocomplete="off" />
+              <button class="btn" id="btn-add" type="button">+ 新增</button>
+            </div>
+            <div class="list" id="list"></div>
+          </section>
+
+          <section class="editor-pane">
+            <div class="editor-scroll" id="editor"></div>
+          </section>
+
+          <aside class="preview-pane" id="preview-pane">
+            <div class="preview-toolbar">
+              <div class="seg" id="width-toggle">
+                <button data-width="desktop" class="active" type="button">桌面</button>
+                <button data-width="mobile" type="button">手机</button>
+              </div>
+              {online && <span class="preview-note">线上预览 · 部署后更新</span>}
+              <a id="preview-open" href="/" target="_blank" rel="noreferrer">新标签打开 ↗</a>
+              <button class="btn" id="btn-reload-preview" type="button">刷新</button>
+            </div>
+            <div class="preview-stage" id="preview-stage">
+              <iframe id="preview" title="页面预览"></iframe>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script>
+      import '../../../cms/ui/app.js';
+    </script>
+  </body>
+</html>

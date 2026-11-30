@@ -1,0 +1,125 @@
+---
+import { nav, site } from '../data/site';
+import { aircrafts } from '../data/aircraft';
+
+const year = new Date().getFullYear();
+const explore = [
+  { label: '全部飞行器', href: '/aircraft' },
+  ...aircrafts.slice(0, 3).map((a) => ({
+    label: `${a.code} ${a.name}`,
+    href: `/aircraft/${a.slug}`,
+  })),
+];
+---
+
+<footer class="relative mt-24 overflow-hidden border-t border-line/70 bg-ink-950">
+  <div class="pointer-events-none absolute inset-0 bp-grid opacity-40"></div>
+  <div class="pointer-events-none absolute -top-40 left-1/2 h-80 w-[60rem] -translate-x-1/2 rounded-full radial-glow opacity-50"></div>
+
+  <div class="container-sadf relative py-16">
+    <div class="grid gap-12 lg:grid-cols-[1.5fr_1fr_1fr_1.2fr]">
+      <div>
+        <a href="/" class="flex items-center gap-3">
+          <img
+            src="/brand/logo-mark-inverse.png"
+            alt="SADF 标志"
+            width="794"
+            height="408"
+            class="h-9 w-auto opacity-95"
+          />
+          <span class="flex flex-col leading-none">
+            <span class="text-lg font-semibold tracking-[0.3em]">SADF</span>
+            <span class="mt-1.5 text-[10px] tracking-[0.12em] text-mist">{site.teamName} · {site.school}</span>
+          </span>
+        </a>
+        <p class="mt-5 max-w-xs text-sm leading-relaxed text-mist">
+          {site.shortDesc}
+        </p>
+        <div class="mt-6 flex flex-wrap gap-2">
+          {
+            site.socials.map((s) => (
+              <a
+                href={s.href}
+                class="rounded-full border border-line px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-mist transition-colors hover:border-accent/50 hover:text-accent"
+              >
+                {s.label}
+              </a>
+            ))
+          }
+        </div>
+      </div>
+
+      <div>
+        <p class="mono-label">SITEMAP</p>
+        <ul class="mt-5 space-y-3">
+          {
+            nav.map((item) => (
+              <li>
+                <a href={item.href} class="text-sm text-mist transition-colors hover:text-fog">
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div>
+        <p class="mono-label">FLEET</p>
+        <ul class="mt-5 space-y-3">
+          {
+            explore.map((item) => (
+              <li>
+                <a href={item.href} class="text-sm text-mist transition-colors hover:text-fog">
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div>
+        <p class="mono-label">CONTACT</p>
+        <ul class="mt-5 space-y-4 text-sm">
+          <li>
+            <a href={`mailto:${site.email}`} class="text-accent transition-opacity hover:opacity-80">
+              {site.email}
+            </a>
+            <p class="mt-1 text-xs text-dim">{site.emailNote}</p>
+          </li>
+          <li>
+            <p class="text-mist">{site.location}</p>
+            <p class="mt-1 text-xs text-dim">{site.locationNote}</p>
+          </li>
+          <li>
+            <p class="text-mist">QQ 群 <span class="font-mono text-fog">{site.qqGroup}</span></p>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-14 flex flex-col gap-4 border-t border-line/60 pt-6 text-xs text-dim sm:flex-row sm:items-center sm:justify-between">
+      <p>© {year} SADF · {site.fullName} · {site.school}</p>
+      <p class="text-[11px]">
+        本站内容依据《空飞研究航模队历史日志》、社团章程与成立答辩材料整理；图片与未标注参数待补。
+        {
+          site.icp && (
+            <>
+              <span class="mx-2 text-line">/</span>
+              <a href="https://beian.miit.gov.cn/" class="hover:text-mist" target="_blank" rel="noopener">
+                {site.icp}
+              </a>
+            </>
+          )
+        }
+      </p>
+    </div>
+  </div>
+
+  <div class="pointer-events-none select-none overflow-hidden">
+    <p class="-mb-6 translate-y-3 text-center text-[18vw] font-semibold leading-none tracking-[0.08em] text-white/[0.025]">
+      SADF
+    </p>
+  </div>
+</footer>

@@ -1,0 +1,88 @@
+{
+  "site": {
+    "name": "SADF",
+    "fullName": "空气动力学及飞行器设计与制造研究社",
+    "fullNameEn": "Aerodynamics & Flight Vehicle Design and Manufacturing Research Society",
+    "clubName": "空飞研究社",
+    "teamName": "空飞研究航模队",
+    "school": "辽宁科技大学",
+    "shortDesc": "辽宁科技大学的一支学生航模队：从晚自习的一张草图开始，自己设计、自己制作、自己试飞。",
+    "mission": "我们希望每个对飞行器感兴趣的人，都能设计并制作出属于自己的航模。",
+    "missionNote": "这就是空飞研究社的由来。",
+    "description": "SADF（空气动力学及飞行器设计与制造研究社，简称空飞研究社 / 空飞研究航模队）是辽宁科技大学的学生航模队，围绕 KT 板与纸蒙皮环氧航模制作、飞翼布局、开源飞控、图传与 CUADC 赛事开展学习、制作和试飞。",
+    "founded": 2025,
+    "email": "join@sadf.club",
+    "emailNote": "招新与合作咨询（邮箱待正式启用）",
+    "qqGroup": "开学季公布",
+    "location": "明理楼 34 号 302 · 辽宁科技大学",
+    "locationNote": "日常制作 · 外场试飞",
+    "socials": [
+      {
+        "label": "历史日志",
+        "href": "/news#chronicle"
+      },
+      {
+        "label": "机型档案",
+        "href": "/aircraft"
+      },
+      {
+        "label": "赛事与里程碑",
+        "href": "/competitions"
+      },
+      {
+        "label": "加入我们",
+        "href": "/join"
+      }
+    ],
+    "icp": ""
+  },
+  "nav": [
+    {
+      "label": "首页",
+      "en": "HOME",
+      "href": "/"
+    },
+    {
+      "label": "关于",
+      "en": "ABOUT",
+      "href": "/about"
+    },
+    {
+      "label": "飞行器",
+      "en": "FLEET",
+      "href": "/aircraft"
+    },
+    {
+      "label": "赛事",
+      "en": "RACES",
+      "href": "/competitions"
+    },
+    {
+      "label": "团队",
+      "en": "TEAM",
+      "href": "/team"
+    },
+    {
+      "label": "日志",
+      "en": "LOGBOOK",
+      "href": "/news"
+    },
+    {
+      "label": "加入我们",
+      "en": "JOIN",
+      "href": "/join"
+    }
+  ],
+  "keywords": [
+    "KT 板航模",
+    "飞翼布局",
+    "3D 打印翼肋",
+    "纸蒙皮",
+    "开源飞控",
+    "图传",
+    "模拟飞行",
+    "CUADC",
+    "炸机复盘",
+    "百团大绽"
+  ]
+}

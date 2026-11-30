@@ -1,0 +1,341 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import { site } from '../../data/site';
+import { groups } from '../../data/members';
+
+const steps = [
+  { n: '01', title: '在线报名', en: 'APPLY', desc: '填写基本信息与意向方向，两分钟完成。' },
+  { n: '02', title: '材料初审', en: 'SCREENING', desc: '我们更关注你的动机与可投入时间，而不是履历。' },
+  { n: '03', title: '面谈', en: 'INTERVIEW', desc: '20 分钟聊天，聊聊你想做什么、为什么想飞。' },
+  { n: '04', title: '入队与带教', en: 'ONBOARD', desc: '分配方向与带教师兄，从安全规范和工具使用开始。' },
+];
+
+const faqs = [
+  {
+    q: '完全没有航模基础，可以加入吗？',
+    a: '可以，而且我们大多数队员入队时都没有基础。入队后会从安全规范、工具使用、材料认知开始，由师兄师姐带着做第一个小项目。',
+  },
+  {
+    q: '非工科专业 / 大一新生可以报名吗？',
+    a: '可以。队里有来自力学、机械、自动化、计算机、设计等不同专业的同学。运营组尤其欢迎非工科背景。我们只要求你愿意学、愿意动手。',
+  },
+  {
+    q: '需要自己购买飞机或设备吗？',
+    a: '不需要。队内提供常用工具、材料与试飞设备。个人可以自费购买练习机，但不是必须。',
+  },
+  {
+    q: '每周需要投入多少时间？',
+    a: '常规周建议 6–10 小时，赛前会明显增加。我们理解课业压力，但希望你能对自己的项目负责。',
+  },
+  {
+    q: '面试会考专业知识吗？',
+    a: '不考。我们主要聊你的动机、可投入时间、动手经历和遇到问题时的处理方式。坦率比"标准答案"更重要。',
+  },
+  {
+    q: '可以同时加入多个组吗？',
+    a: '会有一个主方向，但鼓励跨组协作。很多飞机的问题本来就横跨气动、结构和飞控。',
+  },
+];
+
+const formTracks = groups.map((g) => g.name);
+---
+
+<BaseLayout
+  title="加入我们"
+  description="SADF 空飞研究航模队招新：不限专业、不限年级、不需要航模基础。了解报名流程、部门与小组、常见问题与联系方式。"
+>
+  <PageHero
+    eyebrow="JOIN SADF · 2026 秋季招新"
+    title="下一个飞起来的，会是你设计的飞机。"
+    description="我们希望每个对飞行器感兴趣的人，都能设计并制作出属于自己的航模。我们不要求你已经会造飞机，只要求你愿意为一个具体的工程问题，反复试到它成立为止。"
+    crumb="加入我们"
+  >
+    <div class="mt-8 flex flex-wrap items-center gap-3">
+      <span class="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-2 font-mono text-[11px] tracking-[0.12em] text-accent">
+        <span class="pulse-dot size-1.5 rounded-full bg-accent"></span>
+        百团大绽后持续招新
+      </span>
+      <span class="chip">不限专业</span>
+      <span class="chip">不限年级</span>
+      <span class="chip">零基础可</span>
+    </div>
+  </PageHero>
+
+  <!-- WHY -->
+  <section class="container-sadf py-14 sm:py-20">
+    <div class="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+      <div data-reveal>
+        <p class="mono-label flex items-center gap-3">
+          <span class="h-px w-8 bg-accent/60"></span>
+          WHY SADF
+        </p>
+        <h2 class="display mt-4 text-[clamp(1.8rem,4vw,2.6rem)] text-fog">
+          你会得到什么？
+        </h2>
+        <p class="mt-4 max-w-md text-sm leading-relaxed text-mist">
+          不是一份漂亮的简历，而是一套真正能带走的工程能力：把一个模糊想法变成能飞的东西。
+        </p>
+        <p class="mt-4 border-l border-accent/30 pl-4 text-[13px] leading-relaxed text-accent-soft/90">
+          “{site.mission}”<br />
+          <span class="mt-1 inline-block font-mono text-[10px] uppercase tracking-[0.14em] text-dim">{site.missionNote}</span>
+        </p>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2">
+        {
+          [
+            ['完整的项目链路', '从画图、热切 KT 板到外场试飞，你会参与整架飞机，而不是只拧一颗螺丝。'],
+            ['真实的工程训练', '气动布局、3D 打印、纸蒙皮环氧、飞控与图传——每个方向都有真实任务。'],
+            ['可验证的成果', '试飞记录、设计文档、比赛复盘。你的工作会被真实世界检验。'],
+            ['一群人', '一群愿意在工作室待到关门、也愿意在操场边等风的人。'],
+          ].map(([t, d], i) => (
+            <div class="panel p-5" data-reveal style={`--reveal-delay:${i * 60}ms`}>
+              <p class="font-mono text-[10px] tracking-[0.16em] text-accent/70">0{i + 1}</p>
+              <h3 class="mt-3 text-sm font-medium text-fog">{t}</h3>
+              <p class="mt-2 text-[12px] leading-relaxed text-mist">{d}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="border-y border-line/60 bg-ink-900/30 py-16 sm:py-20">
+    <div class="container-sadf">
+      <div data-reveal>
+        <p class="mono-label flex items-center gap-3">
+          <span class="h-px w-8 bg-accent/60"></span>
+          PROCESS
+        </p>
+        <h2 class="display mt-4 text-[clamp(1.8rem,4vw,2.6rem)] text-fog">四步，加入 SADF</h2>
+      </div>
+
+      <div class="mt-10 grid gap-px overflow-hidden rounded-2xl border border-line/70 bg-line/50 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          steps.map((s, i) => (
+            <div class="group relative bg-ink-900/80 p-6" data-reveal style={`--reveal-delay:${i * 70}ms`}>
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[11px] tracking-[0.18em] text-accent/70">{s.n}</span>
+                {i < steps.length - 1 && <span class="hidden h-px w-8 bg-line lg:block"></span>}
+              </div>
+              <h3 class="mt-7 text-base font-medium text-fog">{s.title}</h3>
+              <p class="mt-1 font-mono text-[9px] uppercase tracking-[0.16em] text-dim">{s.en}</p>
+              <p class="mt-3 text-[12px] leading-relaxed text-mist">{s.desc}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- TRACKS -->
+  <section class="container-sadf py-16 sm:py-20">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between" data-reveal>
+      <div>
+        <p class="mono-label">TRACKS · 招募方向</p>
+        <h2 class="display mt-4 text-[clamp(1.8rem,4vw,2.6rem)] text-fog">三个部门、两个小组，选一个开始</h2>
+      </div>
+      <a href="/team" class="link-arrow">了解各组详情 →</a>
+    </div>
+
+    <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        groups.map((g, i) => (
+          <a
+            href={`/team#${g.id}`}
+            class="group panel flex flex-col p-5 transition-colors hover:border-accent/40"
+            data-reveal
+            style={`--reveal-delay:${(i % 3) * 60}ms`}
+          >
+            <div class="flex items-start justify-between">
+              <span class="font-mono text-[10px] tracking-[0.16em] text-accent/70">{String(i + 1).padStart(2, '0')}</span>
+              <svg viewBox="0 0 16 16" class="size-3.5 text-dim transition-transform group-hover:translate-x-0.5 group-hover:text-accent" fill="none" aria-hidden="true">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+            <h3 class="mt-5 text-base font-medium text-fog">{g.name}</h3>
+            <p class="mt-1 font-mono text-[9px] uppercase tracking-[0.14em] text-dim">{g.nameEn}</p>
+            <p class="mt-3 line-clamp-2 text-[12px] leading-relaxed text-mist">{g.tagline}</p>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- FORM + CONTACT -->
+  <section id="contact" class="scroll-mt-24 border-t border-line/60 py-16 sm:py-20">
+    <div class="container-sadf grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+      <div>
+        <p class="mono-label flex items-center gap-3" data-reveal>
+          <span class="h-px w-8 bg-accent/60"></span>
+          APPLY NOW
+        </p>
+        <h2 class="display mt-4 text-[clamp(1.8rem,4vw,2.6rem)] text-fog" data-reveal>留下你的信息</h2>
+        <p class="mt-4 max-w-md text-sm leading-relaxed text-mist" data-reveal>
+          填写后提交会打开你的邮件客户端，把内容发送到 {site.email}。
+          邮箱目前为占位地址，正式启用前请通过百团大绽现场或社团群联系我们。
+        </p>
+
+        <form id="apply-form" data-email={site.email} class="mt-8 space-y-4" data-reveal style="--reveal-delay:80ms">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <label class="block">
+              <span class="mono-label">姓名 / NAME</span>
+              <input name="name" required class="mt-2 w-full rounded-lg border border-line bg-ink-900/60 px-4 py-2.5 text-sm text-fog outline-none transition-colors placeholder:text-dim focus:border-accent/60" placeholder="你的名字" />
+            </label>
+            <label class="block">
+              <span class="mono-label">年级 / GRADE</span>
+              <input name="grade" required class="mt-2 w-full rounded-lg border border-line bg-ink-900/60 px-4 py-2.5 text-sm text-fog outline-none transition-colors placeholder:text-dim focus:border-accent/60" placeholder="如：2025 级" />
+            </label>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <label class="block">
+              <span class="mono-label">专业 / MAJOR</span>
+              <input name="major" required class="mt-2 w-full rounded-lg border border-line bg-ink-900/60 px-4 py-2.5 text-sm text-fog outline-none transition-colors placeholder:text-dim focus:border-accent/60" placeholder="你的专业" />
+            </label>
+            <label class="block">
+              <span class="mono-label">意向方向 / TRACK</span>
+              <span class="relative mt-2 block">
+                <select name="track" class="w-full appearance-none rounded-lg border border-line bg-ink-900/60 px-4 py-2.5 pr-10 text-sm text-fog outline-none transition-colors focus:border-accent/60">
+                  {formTracks.map((t) => <option>{t}</option>)}
+                </select>
+                <svg viewBox="0 0 16 16" class="pointer-events-none absolute right-3 top-1/2 size-3.5 -translate-y-1/2 text-dim" fill="none" aria-hidden="true">
+                  <path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </label>
+          </div>
+          <label class="block">
+            <span class="mono-label">想说的话 / MESSAGE</span>
+            <textarea name="message" rows="4" class="mt-2 w-full resize-y rounded-lg border border-line bg-ink-900/60 px-4 py-2.5 text-sm text-fog outline-none transition-colors placeholder:text-dim focus:border-accent/60" placeholder="为什么想加入 SADF？你做过什么动手项目？每周能投入多少时间？"></textarea>
+          </label>
+          <div class="flex flex-wrap items-center gap-4 pt-1">
+            <button type="submit" class="btn btn-primary">
+              发送报名信息
+              <svg viewBox="0 0 16 16" class="size-3.5" fill="none" aria-hidden="true">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </button>
+            <p id="form-note" class="font-mono text-[10px] uppercase tracking-[0.12em] text-dim">
+              STATIC SITE · MAILTO FALLBACK
+            </p>
+          </div>
+        </form>
+      </div>
+
+      <aside class="space-y-6">
+        <div class="panel p-6" data-reveal>
+          <p class="mono-label">CONTACT</p>
+          <div class="mt-5 space-y-5">
+            <div>
+              <p class="text-[11px] text-dim">邮箱</p>
+              <a href={`mailto:${site.email}`} class="mt-1 block text-sm text-accent">{site.email}</a>
+            </div>
+            <div>
+              <p class="text-[11px] text-dim">QQ 群</p>
+              <p class="mt-1 font-mono text-sm text-fog">{site.qqGroup}</p>
+            </div>
+            <div>
+              <p class="text-[11px] text-dim">工作室</p>
+              <p class="mt-1 text-sm text-fog">{site.location}</p>
+              <p class="mt-0.5 text-[11px] text-dim">{site.locationNote}</p>
+            </div>
+            <div>
+              <p class="text-[11px] text-dim">活动时间</p>
+              <p class="mt-1 text-sm text-fog">以社团群通知为准</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel overflow-hidden" data-reveal style="--reveal-delay:80ms">
+          <div class="relative aspect-[16/10] bg-ink-900">
+            <div class="absolute inset-0 bp-grid opacity-60"></div>
+            <div class="pointer-events-none absolute inset-0 radial-glow opacity-40"></div>
+
+            <span class="absolute left-4 top-4 size-3 border-l border-t border-accent/40"></span>
+            <span class="absolute right-4 top-4 size-3 border-r border-t border-accent/40"></span>
+            <span class="absolute bottom-4 left-4 size-3 border-b border-l border-accent/40"></span>
+            <span class="absolute bottom-4 right-4 size-3 border-b border-r border-accent/40"></span>
+
+            <div class="absolute inset-0 grid place-items-center text-center">
+              <div class="px-6">
+                <svg viewBox="0 0 24 24" class="mx-auto size-8 text-accent/70" fill="none" aria-hidden="true">
+                  <path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z" stroke="currentColor" stroke-width="1.4" />
+                  <circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.4" />
+                </svg>
+                <p class="mt-4 font-mono text-[9px] uppercase tracking-[0.2em] text-accent/70">LOCATION</p>
+                <p class="mt-2 text-[13px] text-fog">{site.school}</p>
+                <p class="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-dim">ANSHAN · LIAONING</p>
+                <p class="mt-4 text-[11px] leading-relaxed text-mist">明理楼 34 号 302 · 集合点以社团群通知为准</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-line/70 bg-ink-900/40 p-5" data-reveal style="--reveal-delay:120ms">
+          <p class="mono-label">FOLLOW US</p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            {
+              site.socials.map((s) => (
+                <a href={s.href} class="rounded-full border border-line px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-mist transition-colors hover:border-accent/50 hover:text-accent">
+                  {s.label}
+                </a>
+              ))
+            }
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="container-sadf pb-20">
+    <div data-reveal>
+      <p class="mono-label">FAQ</p>
+      <h2 class="display mt-4 text-[clamp(1.8rem,4vw,2.6rem)] text-fog">你可能想问</h2>
+    </div>
+
+    <div class="mt-8 max-w-3xl divide-y divide-line/60 border-y border-line/60">
+      {
+        faqs.map((f) => (
+          <details class="group py-5" data-reveal>
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 text-sm text-fog marker:hidden">
+              <span>{f.q}</span>
+              <span class="grid size-6 shrink-0 place-items-center rounded-full border border-line text-mist transition-transform group-open:rotate-45">
+                <svg viewBox="0 0 16 16" class="size-3" fill="none" aria-hidden="true">
+                  <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+                </svg>
+              </span>
+            </summary>
+            <p class="mt-3 max-w-2xl text-[13px] leading-relaxed text-mist">{f.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.getElementById('apply-form') as HTMLFormElement | null;
+  const note = document.getElementById('form-note');
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const get = (key: string) => String(data.get(key) ?? '').trim();
+    const subject = `[SADF 招新报名] ${get('name')} · ${get('track')}`;
+    const body = [
+      `姓名：${get('name')}`,
+      `年级：${get('grade')}`,
+      `专业：${get('major')}`,
+      `意向方向：${get('track')}`,
+      '',
+      '想说的话：',
+      get('message') || '（未填写）',
+    ].join('\n');
+
+    window.location.href = `mailto:${form.dataset.email ?? 'join@sadf.club'}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    if (note) note.textContent = '已打开邮件客户端 · 请确认发送';
+  });
+</script>

@@ -1,0 +1,274 @@
+---
+export const prerender = false;
+
+import { authConfigured, isAuthenticated } from '../../lib/cms/auth';
+
+if (await isAuthenticated(Astro.cookies)) {
+  return Astro.redirect('/cms/', 302);
+}
+
+const configured = authConfigured();
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>SADF · 后台登录</title>
+    <link rel="icon" href="/favicon.png" />
+  </head>
+  <body>
+    <main class="stage">
+      <section class="card">
+        <p class="eyebrow">SADF / CONTENT STUDIO</p>
+        <h1>后台登录</h1>
+        <p class="lede">编辑站点内容需要密码。登录状态会保留 7 天。</p>
+
+        {
+          configured ? (
+            <form id="login-form" novalidate>
+              <label for="password">后台密码</label>
+              <input
+                id="password"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                placeholder="输入 CMS_PASSWORD"
+                required
+                autofocus
+              />
+              <button type="submit" id="submit">
+                进入编辑器
+              </button>
+              <p class="error" id="error" role="alert"></p>
+            </form>
+          ) : (
+            <div class="notice">
+              <strong>后台尚未配置密码</strong>
+              <p>
+                请在 Vercel 项目设置中添加环境变量 <code>CMS_PASSWORD</code>，然后重新部署。本地开发可不设密码直接访问。
+              </p>
+            </div>
+          )
+        }
+
+        <a class="back" href="/">← 返回网站</a>
+      </section>
+    </main>
+
+    <script>
+      const form = document.querySelector<HTMLFormElement>('#login-form');
+      const input = document.querySelector<HTMLInputElement>('#password');
+      const error = document.querySelector<HTMLParagraphElement>('#error');
+      const submit = document.querySelector<HTMLButtonElement>('#submit');
+
+      const showError = (message: string) => {
+        if (error) error.textContent = message;
+      };
+
+      form?.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (!input || !submit) return;
+        showError('');
+        submit.disabled = true;
+        submit.textContent = '验证中…';
+
+        try {
+          const response = await fetch('/api/cms/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ password: input.value }),
+          });
+          const result = await response.json().catch(() => ({}));
+
+          if (!response.ok) {
+            showError(result.error || '登录失败');
+            input.select();
+            return;
+          }
+
+          location.replace('/cms/');
+        } catch (networkError) {
+          showError(`网络错误：${networkError instanceof Error ? networkError.message : String(networkError)}`);
+        } finally {
+          submit.disabled = false;
+          submit.textContent = '进入编辑器';
+        }
+      });
+    </script>
+
+    <style>
+      :root {
+        --bg: #06090d;
+        --panel: #0b121a;
+        --line: #1a2632;
+        --text: #e8f1f8;
+        --mist: #a2b6c7;
+        --dim: #6d839a;
+        --accent: #4cc9f0;
+        --danger: #ff7a7a;
+        --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC',
+          'Microsoft YaHei', sans-serif;
+        --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+      }
+
+      body {
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        padding: 24px;
+        background:
+          radial-gradient(circle at 20% 0%, rgba(76, 201, 240, 0.12), transparent 42%),
+          linear-gradient(rgba(76, 201, 240, 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(76, 201, 240, 0.05) 1px, transparent 1px), var(--bg);
+        background-size:
+          auto,
+          32px 32px,
+          32px 32px,
+          auto;
+        color: var(--text);
+        font-family: var(--sans);
+        font-size: 14px;
+        line-height: 1.6;
+      }
+
+      .card {
+        width: min(420px, 100%);
+        padding: 32px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: linear-gradient(180deg, rgba(14, 23, 33, 0.96), rgba(11, 18, 26, 0.96));
+        box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+      }
+
+      .eyebrow {
+        margin: 0 0 8px;
+        color: var(--accent);
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: 0.18em;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 22px;
+        letter-spacing: 0.02em;
+      }
+
+      .lede {
+        margin: 8px 0 24px;
+        color: var(--mist);
+        font-size: 12px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 6px;
+        color: var(--mist);
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.08em;
+      }
+
+      input {
+        width: 100%;
+        height: 42px;
+        padding: 0 12px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: rgba(6, 9, 13, 0.8);
+        color: var(--text);
+        font: inherit;
+        letter-spacing: 0.04em;
+      }
+
+      input:focus {
+        border-color: var(--accent);
+        outline: 2px solid rgba(76, 201, 240, 0.22);
+        outline-offset: 0;
+      }
+
+      button {
+        width: 100%;
+        height: 42px;
+        margin-top: 16px;
+        border: 1px solid var(--accent);
+        border-radius: 6px;
+        background: var(--accent);
+        color: #031018;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      button:hover {
+        filter: brightness(1.08);
+      }
+
+      button:disabled {
+        opacity: 0.6;
+        cursor: progress;
+      }
+
+      .error {
+        min-height: 20px;
+        margin: 10px 0 0;
+        color: var(--danger);
+        font-size: 12px;
+      }
+
+      .notice {
+        padding: 14px 16px;
+        border: 1px dashed #3a4b5c;
+        border-radius: 6px;
+        background: rgba(255, 122, 122, 0.06);
+        color: var(--mist);
+        font-size: 12px;
+      }
+
+      .notice strong {
+        display: block;
+        margin-bottom: 4px;
+        color: var(--text);
+      }
+
+      .notice p {
+        margin: 0;
+      }
+
+      code {
+        padding: 1px 5px;
+        border-radius: 3px;
+        background: rgba(76, 201, 240, 0.12);
+        color: var(--accent);
+        font-family: var(--mono);
+        font-size: 11px;
+      }
+
+      .back {
+        display: inline-block;
+        margin-top: 20px;
+        color: var(--dim);
+        font-family: var(--mono);
+        font-size: 11px;
+        text-decoration: none;
+      }
+
+      .back:hover {
+        color: var(--accent);
+      }
+    </style>
+  </body>
+</html>

@@ -1,0 +1,335 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+import { leadership, departments, supporters, org } from '../../data/members';
+
+const governance = [
+  {
+    tier: '最高权力机构',
+    name: '集体民主会议',
+    en: 'GENERAL ASSEMBLY',
+    text: '全体社员参加，重大事项公开表决，少数服从多数。章程修改需三分之二以上社员同意。',
+  },
+  {
+    tier: '社团负责人',
+    name: '社长 · 部门负责人',
+    en: 'PRESIDENT & LEADS',
+    text: '社长统筹管理、对外代表社团；研发部、运营部与空指部负责人分管各自方向，对集体会议负责。',
+  },
+  {
+    tier: '执行层',
+    name: '三个部门 · 两个小组',
+    en: 'DEPARTMENTS & GROUPS',
+    text: 'Cobot 协作机器人社团设研发部、运营部、空指部；空飞研究航模队设电控组、机械组。',
+  },
+];
+---
+
+<BaseLayout
+  title="团队与组织"
+  description="SADF 组织架构：Cobot 协作机器人社团（社长陈廷轩，研发部梁育铭，运营部李迅吉，空指部熊良玉/姜宇）与空飞研究航模队（队长熊良玉，电控组陈廷轩、梁育铭，机械组姜宇）并行运作。"
+>
+  <PageHero
+    eyebrow="THE TEAM · 团队"
+    title="让飞机飞起来的，是一群人。"
+    description="没有超级个体。设计、制作、试飞、运营与答辩，每一块都要有人把结果扛下来。"
+    crumb="团队"
+  >
+    <div class="mt-8 grid max-w-2xl grid-cols-3 divide-x divide-line/60 border-y border-line/60 py-5">
+      {
+        [
+          ['部门与小组', `${departments.length}`, '个'],
+          ['核心成员', `${leadership.length}`, '人'],
+          ['飞手', '3', '名'],
+        ].map(([k, v, u]) => (
+          <div class="px-4 first:pl-0">
+            <p class="font-mono text-[9px] uppercase tracking-[0.16em] text-dim">{k}</p>
+            <p class="mt-2 text-2xl font-medium text-fog">
+              {v}<span class="ml-1 font-mono text-[10px] text-mist">{u}</span>
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </PageHero>
+
+  <!-- ORG CHART -->
+  <section class="container-sadf py-14 sm:py-20">
+    <div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
+      <div>
+        <p class="mono-label flex items-center gap-3">
+          <span class="h-px w-8 bg-accent/60"></span>
+          ORG CHART · 组织架构
+        </p>
+        <h2 class="display mt-4 text-[clamp(1.8rem,4vw,2.6rem)] text-fog">两个组织，一套人马。</h2>
+      </div>
+      <p class="max-w-xs text-xs leading-relaxed text-mist sm:text-right">
+        2026.08.26 合并后，Cobot 协作机器人社团与航模队并行运作，共用同一批成员与工作室。
+      </p>
+    </div>
+
+    <div class="mt-8 grid gap-5 lg:grid-cols-2">
+      <!-- COBOT -->
+      <div class="panel relative overflow-hidden p-6 sm:p-8" data-reveal>
+        <div class="pointer-events-none absolute inset-0 bp-grid-fine opacity-40"></div>
+        <div class="relative">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-accent/80">{org.cobot.nameEn}</p>
+              <h3 class="mt-2 text-xl font-medium text-fog">{org.cobot.name}</h3>
+            </div>
+            <span class="rounded-full border border-line px-3 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-dim">
+              社团
+            </span>
+          </div>
+          <p class="mt-2 text-[11px] leading-relaxed text-dim">{org.cobot.note}</p>
+
+          <div class="mt-6 flex items-center justify-between gap-4 rounded-lg border border-accent/25 bg-accent/[0.05] px-4 py-3">
+            <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-accent/80">社长</span>
+            <span class="text-base text-fog">{org.cobot.president}</span>
+          </div>
+
+          <ul class="mt-4 divide-y divide-line/60 border-y border-line/60">
+            {
+              org.cobot.departments.map((d) => (
+                <li class="flex items-start justify-between gap-4 py-3">
+                  <div>
+                    <p class="text-sm text-fog">{d.name}</p>
+                    <p class="mt-0.5 text-[10px] tracking-[0.04em] text-dim">{d.note}</p>
+                  </div>
+                  <span class="shrink-0 text-right text-xs text-mist">
+                    {d.lead}
+                    {d.deputy && <span class="ml-2 text-dim">副部 {d.deputy}</span>}
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+
+      <!-- FLIGHT TEAM -->
+      <div class="panel relative overflow-hidden p-6 sm:p-8" data-reveal style="--reveal-delay:100ms">
+        <div class="pointer-events-none absolute inset-0 bp-grid-fine opacity-40"></div>
+        <div class="relative">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-accent/80">{org.team.nameEn}</p>
+              <h3 class="mt-2 text-xl font-medium text-fog">{org.team.name}</h3>
+            </div>
+            <span class="rounded-full border border-line px-3 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-dim">
+              航模队
+            </span>
+          </div>
+          <p class="mt-2 text-[11px] leading-relaxed text-dim">{org.team.note}</p>
+
+          <div class="mt-6 flex items-center justify-between gap-4 rounded-lg border border-accent/25 bg-accent/[0.05] px-4 py-3">
+            <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-accent/80">队长</span>
+            <span class="text-base text-fog">{org.team.captain}</span>
+          </div>
+
+          <ul class="mt-4 divide-y divide-line/60 border-y border-line/60">
+            {
+              org.team.groups.map((g) => (
+                <li class="flex items-start justify-between gap-4 py-3">
+                  <div>
+                    <p class="text-sm text-fog">{g.name}</p>
+                    <p class="mt-0.5 text-[10px] tracking-[0.04em] text-dim">{g.note}</p>
+                  </div>
+                  <span class="shrink-0 text-right text-xs text-mist">{g.members.join(' · ')}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEADERSHIP -->
+  <section class="container-sadf pb-14 sm:pb-20">
+    <div class="flex items-end justify-between gap-6" data-reveal>
+      <div>
+        <p class="mono-label flex items-center gap-3">
+          <span class="h-px w-8 bg-accent/60"></span>
+          LEADERSHIP
+        </p>
+        <h2 class="display mt-4 text-[clamp(1.8rem,4vw,2.6rem)] text-fog">核心成员</h2>
+      </div>
+      <p class="hidden max-w-xs text-right text-xs leading-relaxed text-mist sm:block">
+        名字后面是具体负责的事，不是头衔。
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        leadership.map((m, i) => (
+          <div class="panel group relative overflow-hidden p-6 transition-colors hover:border-accent/40" data-reveal style={`--reveal-delay:${i * 70}ms`}>
+            <div class="pointer-events-none absolute -right-8 -top-8 size-24 radial-glow opacity-60"></div>
+            <div
+              class="relative grid size-16 place-items-center rounded-2xl border border-line text-lg font-medium text-fog"
+              style={`background: linear-gradient(140deg, hsl(${m.hue} 60% 45% / 0.35), hsl(${m.hue} 60% 30% / 0.12));`}
+            >
+              {m.initials}
+            </div>
+            <h3 class="mt-5 text-lg font-medium text-fog">{m.name}</h3>
+            <p class="mt-1 text-sm text-accent/90">{m.role}</p>
+            <p class="mt-3 text-[12px] leading-relaxed text-mist">{m.focus}</p>
+            {m.note && <p class="mt-4 border-t border-line/60 pt-3 text-[11px] leading-relaxed text-dim">{m.note}</p>}
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- GOVERNANCE -->
+  <section class="container-sadf pb-14">
+    <div class="panel relative overflow-hidden">
+      <div class="pointer-events-none absolute inset-0 bp-grid opacity-40"></div>
+      <div class="relative grid gap-px bg-line/50 sm:grid-cols-3">
+        {
+          governance.map((t, i) => (
+            <div class="bg-ink-900/70 p-6">
+              <div class="flex items-center justify-between">
+                <p class="font-mono text-[9px] uppercase tracking-[0.18em] text-dim">{t.tier}</p>
+                <span class="font-mono text-[9px] tracking-[0.18em] text-accent/60">0{i + 1}</span>
+              </div>
+              <p class="mt-4 text-lg font-medium text-fog">{t.name}</p>
+              <p class="mt-1 font-mono text-[9px] uppercase tracking-[0.14em] text-dim">{t.en}</p>
+              <p class="mt-4 text-[12px] leading-relaxed text-mist">{t.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPARTMENTS -->
+  <section class="container-sadf py-14 sm:py-20">
+    <div data-reveal>
+      <p class="mono-label flex items-center gap-3">
+        <span class="h-px w-8 bg-accent/60"></span>
+        DEPARTMENTS &amp; GROUPS · 部门与小组
+      </p>
+      <h2 class="display mt-4 text-[clamp(1.8rem,4vw,2.6rem)] text-fog">三个部门，两个小组</h2>
+      <p class="mt-4 max-w-xl text-sm leading-relaxed text-mist">
+        Cobot 协作机器人社团设研发部、运营部、空指部；航模队设电控组、机械组。
+        分工不等于分家——一架飞机的所有问题，最终都要一起解决。
+      </p>
+    </div>
+
+    <nav class="sticky top-[72px] z-20 -mx-5 mt-8 border-y border-line/60 bg-ink-950/80 px-5 py-3 backdrop-blur-md sm:-mx-8 sm:px-8" aria-label="部门导航">
+      <div class="flex gap-2 overflow-x-auto pb-1">
+        {
+          departments.map((g, i) => (
+            <a
+              href={`#${g.id}`}
+              class="shrink-0 rounded-full border border-line px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-mist transition-colors hover:border-accent/50 hover:text-accent"
+            >
+              {String(i + 1).padStart(2, '0')} {g.name}
+            </a>
+          ))
+        }
+      </div>
+    </nav>
+
+    <div class="mt-4">
+      {
+        departments.map((g, i) => (
+          <div id={g.id} class="scroll-mt-40 border-t border-line/60 py-12 first:border-t-0 first:pt-10">
+            <div class="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+              <div data-reveal>
+                <p class="font-mono text-[11px] tracking-[0.18em] text-accent/70">
+                  {String(i + 1).padStart(2, '0')} / {g.nameEn}
+                </p>
+                <div class="mt-3 flex flex-wrap items-center gap-3">
+                  <h3 class="text-2xl font-medium tracking-tight text-fog">{g.name}</h3>
+                  <span class="rounded-full border border-line px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-dim">
+                    {g.parent === 'cobot' ? 'COBOT' : 'FLIGHT TEAM'}
+                  </span>
+                </div>
+                <p class="mt-3 text-sm text-accent-soft/90">{g.tagline}</p>
+                <p class="mt-4 max-w-md text-[13px] leading-relaxed text-mist">{g.description}</p>
+
+                <div class="mt-6 flex flex-wrap gap-1.5">
+                  {g.skills.map((s) => (
+                    <span class="rounded-md border border-line/70 bg-ink-900/50 px-2 py-1 font-mono text-[10px] tracking-[0.06em] text-mist">
+                      {s}
+                    </span>
+                  ))}
+                </div>
+
+                <div class="mt-7 flex items-center gap-4 rounded-xl border border-accent/20 bg-accent/[0.04] p-4">
+                  <div
+                    class="grid size-11 shrink-0 place-items-center rounded-full border border-accent/30 text-sm text-fog"
+                    style={`background: linear-gradient(140deg, hsl(${g.hue} 60% 45% / 0.35), hsl(${g.hue} 60% 30% / 0.1));`}
+                  >
+                    {g.lead === '招募中' ? '＋' : g.lead.slice(0, 1)}
+                  </div>
+                  <div>
+                    <p class="text-sm text-fog">
+                      {g.lead}
+                      <span class="ml-2 font-mono text-[10px] uppercase tracking-[0.12em] text-accent/80">{g.leadLabel}</span>
+                    </p>
+                    {g.deputy && <p class="mt-0.5 text-[11px] text-mist">副部长 {g.deputy}</p>}
+                    <p class="mt-0.5 text-[11px] text-dim">{g.quota}</p>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <p class="mono-label mb-4">RESPONSIBILITIES · 职责</p>
+                <ul class="grid gap-3 sm:grid-cols-2">
+                  {g.duties.map((d, j) => (
+                    <li class="panel flex gap-3 p-4" data-reveal style={`--reveal-delay:${j * 50}ms`}>
+                      <span class="mt-0.5 font-mono text-[10px] tracking-[0.12em] text-accent/60">{String(j + 1).padStart(2, '0')}</span>
+                      <p class="text-[12px] leading-relaxed text-mist">{d}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- SUPPORTERS -->
+  <section class="container-sadf py-12">
+    <div class="grid gap-6 lg:grid-cols-[0.6fr_1.4fr] lg:items-start">
+      <div data-reveal>
+        <p class="mono-label">SUPPORTERS</p>
+        <h2 class="mt-4 text-2xl font-medium tracking-tight text-fog">外援、支持与曾任</h2>
+        <p class="mt-3 max-w-xs text-[13px] leading-relaxed text-mist">
+          一支新队伍不可能只靠自己。数据、零件、场地与技术指导，都有人伸过手；也有人已经不在当前架构里，但贡献留在这里。
+        </p>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2">
+        {
+          supporters.map((m, i) => (
+            <div class="panel flex items-start gap-4 p-5" data-reveal style={`--reveal-delay:${i * 70}ms`}>
+              <div
+                class="grid size-12 shrink-0 place-items-center rounded-full border border-line text-xs text-fog"
+                style={`background: linear-gradient(140deg, hsl(${m.hue} 60% 45% / 0.3), hsl(${m.hue} 60% 30% / 0.1));`}
+              >
+                {m.initials}
+              </div>
+              <div class="min-w-0">
+                <p class="text-base font-medium text-fog">{m.name}</p>
+                <p class="mt-0.5 text-xs text-accent/90">{m.role}</p>
+                {m.note && <p class="mt-2 text-[11px] leading-relaxed text-dim">{m.note}</p>}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner
+    title="这里总有一个位置，留给你。"
+    description="研发部、运营部、空指部、电控组、机械组都在招人。零基础可以，但要对结果负责。"
+  />
+</BaseLayout>

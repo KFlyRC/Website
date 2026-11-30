@@ -1,0 +1,233 @@
+---
+import type { Aircraft } from '../data/aircraft';
+
+type Props = {
+  variant: Aircraft['art'];
+  class?: string;
+  dims?: string;
+  showGrid?: boolean;
+};
+
+const {
+  variant,
+  class: className = '',
+  dims,
+  showGrid = true,
+} = Astro.props;
+---
+
+<svg
+  viewBox="0 0 400 250"
+  class:list={['h-full w-full', className]}
+  fill="none"
+  aria-hidden="true"
+  role="presentation"
+>
+  {
+    showGrid && (
+      <g stroke="currentColor" stroke-width="0.4" opacity="0.16">
+        {Array.from({ length: 9 }).map((_, i) => (
+          <line x1={i * 50} y1="0" x2={i * 50} y2="250" />
+        ))}
+        {Array.from({ length: 6 }).map((_, i) => (
+          <line x1="0" y1={i * 50} x2="400" y2={i * 50} />
+        ))}
+      </g>
+    )
+  }
+
+  <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    {
+      variant === 'fixed' && (
+        <g>
+          <g stroke-width="0.5" opacity="0.4">
+            <line x1="200" y1="16" x2="200" y2="234" stroke-dasharray="4 6" />
+            <line x1="30" y1="88" x2="370" y2="88" stroke-dasharray="4 6" />
+          </g>
+          <g stroke-width="1.4">
+            <path d="M200 52c5 0 8 8 9 24l1 74 4 40h-28l4-40 1-74c1-16 4-24 9-24Z" />
+            <path d="M191 112 52 102l-4 8 142 18Z" />
+            <path d="M209 112 348 102l4 8-142 18Z" />
+            <path d="M191 176l-33-5-2 7 35 8Z" />
+            <path d="M209 176l33-5 2 7-35 8Z" />
+            <path d="M196 166h8v24h-8Z" opacity="0.65" />
+          </g>
+          <g stroke-width="0.7" opacity="0.45">
+            <path d="M176 108l-4 19" />
+            <path d="M150 106l-4 17" />
+            <path d="M124 105l-4 15" />
+            <path d="M98 104l-3 13" />
+            <path d="M72 103l-3 12" />
+            <path d="M224 108l4 19" />
+            <path d="M250 106l4 17" />
+            <path d="M276 105l4 15" />
+            <path d="M302 104l3 13" />
+            <path d="M328 103l3 12" />
+          </g>
+          <circle cx="200" cy="55" r="4" stroke-width="1" opacity="0.7" />
+        </g>
+      )
+    }
+
+    {
+      variant === 'racer' && (
+        <g>
+          <g stroke-width="0.5" opacity="0.4">
+            <line x1="200" y1="16" x2="200" y2="234" stroke-dasharray="4 6" />
+            <line x1="30" y1="90" x2="370" y2="90" stroke-dasharray="4 6" />
+          </g>
+          <g stroke-width="1.4">
+            <path d="M200 46l7 24 2 78 4 42h-26l4-42 2-78Z" />
+            <path d="M194 106 116 148l-2 10 80-27Z" />
+            <path d="M206 106 284 148l2 10-80-27Z" />
+            <path d="M194 176l-26-4-2 7 28 8Z" />
+            <path d="M206 176l26-4 2 7-28 8Z" />
+            <path d="M193 72l7-6 7 6-7 12Z" opacity="0.6" />
+          </g>
+          <g stroke-width="0.7" opacity="0.45">
+            <path d="M186 112l-24 16" />
+            <path d="M178 118l-22 14" />
+            <path d="M214 112l24 16" />
+            <path d="M222 118l22 14" />
+          </g>
+        </g>
+      )
+    }
+
+    {
+      variant === 'multi' && (
+        <g>
+          <g stroke-width="0.5" opacity="0.4">
+            <line x1="200" y1="16" x2="200" y2="234" stroke-dasharray="4 6" />
+            <line x1="20" y1="130" x2="380" y2="130" stroke-dasharray="4 6" />
+          </g>
+          <g stroke-width="5" opacity="0.35">
+            <line x1="200" y1="130" x2="112" y2="58" />
+            <line x1="200" y1="130" x2="288" y2="58" />
+            <line x1="200" y1="130" x2="112" y2="202" />
+            <line x1="200" y1="130" x2="288" y2="202" />
+          </g>
+          <g stroke-width="1.3">
+            <rect x="172" y="106" width="56" height="48" rx="16" />
+            <circle cx="112" cy="58" r="9" />
+            <circle cx="288" cy="58" r="9" />
+            <circle cx="112" cy="202" r="9" />
+            <circle cx="288" cy="202" r="9" />
+          </g>
+          <g stroke-width="0.9" opacity="0.5">
+            <circle cx="112" cy="58" r="33" stroke-dasharray="3 5" />
+            <circle cx="288" cy="58" r="33" stroke-dasharray="3 5" />
+            <circle cx="112" cy="202" r="33" stroke-dasharray="3 5" />
+            <circle cx="288" cy="202" r="33" stroke-dasharray="3 5" />
+            <line x1="79" y1="58" x2="145" y2="58" />
+            <line x1="255" y1="58" x2="321" y2="58" />
+            <line x1="79" y1="202" x2="145" y2="202" />
+            <line x1="255" y1="202" x2="321" y2="202" />
+          </g>
+          <g stroke-width="1.1" opacity="0.8">
+            <circle cx="200" cy="150" r="10" />
+            <line x1="190" y1="150" x2="210" y2="150" />
+          </g>
+        </g>
+      )
+    }
+
+    {
+      variant === 'flying-wing' && (
+        <g>
+          <g stroke-width="0.5" opacity="0.4">
+            <line x1="200" y1="16" x2="200" y2="234" stroke-dasharray="4 6" />
+            <line x1="30" y1="82" x2="370" y2="82" stroke-dasharray="4 6" />
+          </g>
+          <g stroke-width="1.4">
+            <path d="M200 68 344 202h-88l-56-34-56 34H56Z" />
+            <path d="M200 68v100" opacity="0.5" />
+            <path d="M154 198l-12 4" opacity="0.6" />
+            <path d="M246 198l12 4" opacity="0.6" />
+          </g>
+          <g stroke-width="0.7" opacity="0.45">
+            <path d="M200 82l-44 26" />
+            <path d="M200 82l44 26" />
+            <path d="M200 96l-36 24" />
+            <path d="M200 96l36 24" />
+            <path d="M200 110l-28 22" />
+            <path d="M200 110l28 22" />
+            <path d="M168 196l-6 6" />
+            <path d="M232 196l6 6" />
+          </g>
+          <path d="M200 60l6 10-6 6-6-6Z" stroke-width="1" opacity="0.7" />
+        </g>
+      )
+    }
+
+    {
+      variant === 'glider' && (
+        <g>
+          <g stroke-width="0.5" opacity="0.4">
+            <line x1="200" y1="16" x2="200" y2="234" stroke-dasharray="4 6" />
+            <line x1="12" y1="86" x2="388" y2="86" stroke-dasharray="4 6" />
+          </g>
+          <g stroke-width="1.4">
+            <path d="M200 62c5 0 7 10 8 26l1 82 4 38h-26l4-38 1-82c1-16 3-26 8-26Z" />
+            <path d="M192 120 22 110l-4 7 174 18Z" />
+            <path d="M208 120 378 110l4 7-174 18Z" />
+            <path d="M192 196l-42-4-2 6 44 6Z" />
+            <path d="M208 196l42-4 2 6-44 6Z" />
+            <path d="M197 186h6v20h-6Z" opacity="0.6" />
+          </g>
+          <g stroke-width="0.7" opacity="0.45">
+            <path d="M170 116l-3 17" />
+            <path d="M140 114l-3 16" />
+            <path d="M110 113l-3 15" />
+            <path d="M80 111l-3 14" />
+            <path d="M50 110l-2 12" />
+            <path d="M230 116l3 17" />
+            <path d="M260 114l3 16" />
+            <path d="M290 113l3 15" />
+            <path d="M320 111l3 14" />
+            <path d="M350 110l2 12" />
+          </g>
+        </g>
+      )
+    }
+
+    {
+      variant === 'ornithopter' && (
+        <g>
+          <g stroke-width="0.5" opacity="0.4">
+            <line x1="200" y1="16" x2="200" y2="234" stroke-dasharray="4 6" />
+            <line x1="30" y1="96" x2="370" y2="96" stroke-dasharray="4 6" />
+          </g>
+          <g stroke-width="1.4">
+            <path d="M200 96c6 0 10 22 9 54l-5 42h-8l-5-42c-1-32 3-54 9-54Z" />
+            <path d="M193 116c-34-30-94-38-138-8 40 8 84 30 136 44Z" />
+            <path d="M207 116c34-30 94-38 138-8-40 8-84 30-136 44Z" />
+            <path d="M200 186l22 30h-44Z" />
+          </g>
+          <g stroke-width="0.7" opacity="0.45">
+            <path d="M186 120 96 110" />
+            <path d="M184 132 92 126" />
+            <path d="M214 120l90-10" />
+            <path d="M216 132l92-6" />
+            <path d="M188 144l-58 4" />
+            <path d="M212 144l58 4" />
+          </g>
+          <circle cx="200" cy="104" r="3" stroke-width="1" opacity="0.8" />
+        </g>
+      )
+    }
+  </g>
+
+  {
+    dims && (
+      <g font-family="ui-monospace, monospace" font-size="7" letter-spacing="1.4" fill="currentColor" opacity="0.75">
+        <line x1="48" y1="34" x2="352" y2="34" stroke="currentColor" stroke-width="0.6" />
+        <line x1="48" y1="29" x2="48" y2="39" stroke="currentColor" stroke-width="0.6" />
+        <line x1="352" y1="29" x2="352" y2="39" stroke="currentColor" stroke-width="0.6" />
+        <text x="200" y="27" text-anchor="middle">
+          {dims}
+        </text>
+      </g>
+    )
+  }
+</svg>
