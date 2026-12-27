@@ -427,10 +427,10 @@
     "flightLog": []
   },
   {
-    "slug": "unkonwn",
-    "code": "Unknown",
-    "name": "Unknown",
-    "nameEn": "Unknown ",
+    "slug": "kf-0-kestrel",
+    "code": "KF-0",
+    "name": "试制翔隼",
+    "nameEn": "kestrel",
     "category": "固定翼",
     "role": "第二架双翼机",
     "status": "已损失",
