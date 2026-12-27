@@ -425,5 +425,33 @@
     "highlights": [],
     "story": [],
     "flightLog": []
+  },
+  {
+    "slug": "unkonwn",
+    "code": "Unknown",
+    "name": "Unknown",
+    "nameEn": "Unknown ",
+    "category": "固定翼",
+    "role": "第二架双翼机",
+    "status": "已损失",
+    "year": 2026,
+    "tagline": "探索路上的第二次尝试",
+    "summary": "在第一架双翼机基础上做了若干改进，第一次试飞因重量过大导致只能滑行。\n最后也没能飞起来……\n现收容单位不明。或遗失。\n\n即便如此，它也使大家获得了更多的经验。",
+    "art": "fixed",
+    "hue": 200,
+    "specs": [],
+    "highlights": [
+      {
+        "title": "或许是初号机超级改",
+        "text": "采用KT板＋碳纤维＋环氧树脂＋纸质蒙皮\n双翼机"
+      }
+    ],
+    "story": [],
+    "flightLog": [
+      {
+        "label": "2026.5.29",
+        "value": "在绿茵后方封闭道路进行滑跑试飞"
+      }
+    ]
   }
 ]
