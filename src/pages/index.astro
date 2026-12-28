@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SadfHero from '../components/SadfHero';
 import SectionHeading from '../components/SectionHeading.astro';
 import AircraftArt from '../components/AircraftArt.astro';
 import AircraftCard from '../components/AircraftCard.astro';
@@ -24,117 +25,21 @@ const process = [
 ---
 
 <BaseLayout>
-  <!-- HERO -->
-  <section class="relative flex min-h-[100svh] items-center overflow-hidden pt-[72px]">
-    <div class="pointer-events-none absolute inset-0 bp-grid opacity-70"></div>
-    <div class="pointer-events-none absolute -left-40 top-1/4 size-[42rem] radial-glow opacity-60"></div>
-    <div class="pointer-events-none absolute -right-24 top-0 size-[40rem] radial-glow opacity-80"></div>
-    <div class="pointer-events-none absolute inset-x-0 top-[72%] h-px bg-gradient-to-r from-transparent via-line to-transparent"></div>
+  <div class="h-[100svh] px-2 pb-2 pt-[84px] sm:pt-[102px]">
+    <SadfHero client:load />
+  </div>
 
-    <div class="container-sadf relative grid w-full items-center gap-16 py-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:py-20">
-      <div>
-        <p class="mono-label flex items-center gap-3" data-reveal>
-          <span class="pulse-dot size-1.5 rounded-full bg-accent"></span>
-          SADF · EST. {site.founded}
-          <span class="hidden text-dim sm:inline">/ 空飞研究航模队 · 辽宁科技大学</span>
-        </p>
-
-        <h1 class="display mt-7 text-[clamp(2.35rem,5vw,4.4rem)]" data-reveal style="--reveal-delay:60ms">
-          先让它飞起来，
-          <br />
-          <span class="text-gradient">再让它飞得更好。</span>
-        </h1>
-
-        <p class="mt-7 max-w-md text-sm leading-relaxed text-mist sm:text-[15px]" data-reveal style="--reveal-delay:140ms">
-          从晚自习的一张草图，到外场的一次通场。我们在工作室与跑道之间，
-          自己设计、自己制作、自己试飞。这里是
-          <span class="text-fog">{site.teamName}</span>。
-        </p>
-
-        <div class="mt-9 flex flex-wrap items-center gap-3" data-reveal style="--reveal-delay:220ms">
-          <a href="/aircraft" class="btn btn-primary">
-            浏览我们的飞行器
-            <svg viewBox="0 0 16 16" class="size-3.5" fill="none" aria-hidden="true">
-              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
-            </svg>
-          </a>
-          <a href="/about" class="btn btn-ghost">了解 SADF</a>
-        </div>
-
-        <div class="mt-12 flex flex-wrap items-center gap-x-8 gap-y-3 font-mono text-[10px] uppercase tracking-[0.18em] text-dim" data-reveal style="--reveal-delay:300ms">
-          <span class="flex items-center gap-2">
-            <span class="size-1 rotate-45 bg-accent/60"></span> DESIGN
-          </span>
-          <span class="flex items-center gap-2">
-            <span class="size-1 rotate-45 bg-accent/60"></span> BUILD
-          </span>
-          <span class="flex items-center gap-2">
-            <span class="size-1 rotate-45 bg-accent/60"></span> FLY
-          </span>
-          <span class="text-mist">{site.location}</span>
-        </div>
-      </div>
-
-      <!-- HUD -->
-      <div class="relative" data-reveal style="--reveal-delay:180ms">
-        <div class="panel relative overflow-hidden">
-          <span class="absolute left-0 top-0 z-10 size-3 border-l border-t border-accent/70"></span>
-          <span class="absolute right-0 top-0 z-10 size-3 border-r border-t border-accent/70"></span>
-          <span class="absolute bottom-0 left-0 z-10 size-3 border-b border-l border-accent/70"></span>
-          <span class="absolute bottom-0 right-0 z-10 size-3 border-b border-r border-accent/70"></span>
-
-          <div class="flex items-center justify-between border-b border-line/70 px-5 py-3">
-            <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-mist">
-              FIG. 01 — KF-1WING · WING-01
-            </p>
-            <span class="flex items-center gap-1.5 font-mono text-[10px] tracking-[0.14em] text-emerald-300">
-              <span class="size-1.5 rounded-full bg-emerald-400"></span> ACTIVE
-            </span>
-          </div>
-
-          <div class="relative aspect-[4/3] bg-[radial-gradient(120%_100%_at_50%_0%,rgba(76,201,240,0.10),transparent_65%)] p-6">
-            <div class="absolute inset-0 bp-grid-fine opacity-40"></div>
-            <div class="relative h-full w-full text-accent/85">
-              <AircraftArt variant="flying-wing" dims="WS 1200 mm" />
-            </div>
-          </div>
-
-          <div class="grid grid-cols-3 divide-x divide-line/70 border-t border-line/70">
-            {
-              [
-                { k: '翼展', v: '1.20', u: 'm' },
-                { k: '动力', v: '2212', u: '980KV' },
-                { k: '首飞', v: '06.26', u: '2026' },
-              ].map((item) => (
-                <div class="px-4 py-4">
-                  <p class="font-mono text-[9px] uppercase tracking-[0.18em] text-dim">{item.k}</p>
-                  <p class="mt-1.5 text-lg font-medium text-fog">
-                    {item.v}
-                    <span class="ml-1 font-mono text-[10px] text-mist">{item.u}</span>
-                  </p>
-                </div>
-              ))
-            }
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="pointer-events-none absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 lg:flex">
-      <span class="font-mono text-[9px] uppercase tracking-[0.24em] text-dim">SCROLL</span>
-      <span class="h-10 w-px bg-gradient-to-b from-accent/60 to-transparent"></span>
-    </div>
-  </section>
-
-  <!-- MARQUEE -->
-  <div class="border-y border-line/60 bg-ink-900/40 py-4">
+  <div class="overflow-hidden py-8">
     <div class="mask-fade-x overflow-hidden">
       <div class="marquee-track flex w-max items-center gap-10">
         {
           [...keywords, ...keywords].map((k, i) => (
-            <span class="flex items-center gap-10 font-mono text-[11px] uppercase tracking-[0.22em] text-dim" aria-hidden={i >= keywords.length ? 'true' : undefined}>
+            <span
+              class="flex items-center gap-10 text-[11px] font-medium uppercase tracking-[0.22em] text-white/35"
+              aria-hidden={i >= keywords.length ? 'true' : undefined}
+            >
               {k}
-              <span class="size-1 rotate-45 bg-accent/40"></span>
+              <span class="size-1 rounded-full bg-accent/80"></span>
             </span>
           ))
         }
@@ -142,48 +47,45 @@ const process = [
     </div>
   </div>
 
-  <!-- STATS -->
-  <section class="container-sadf py-16 sm:py-20">
-    <div class="grid grid-cols-2 border-y border-line/60 sm:grid-cols-4">
+  <section class="container-sadf py-10 sm:py-14">
+    <div class="grid grid-cols-2 overflow-hidden rounded-[28px] border border-white/8 bg-[#030404] sm:grid-cols-4">
       {
         stats.map((s, i) => (
           <div
             class:list={[
-              'relative px-4 py-8 sm:px-6 sm:py-10',
-              i % 2 === 1 && 'border-l border-line/60',
-              i >= 2 && 'border-t border-line/60 sm:border-t-0',
-              i > 0 && 'sm:border-l',
+              'relative px-6 py-8 sm:px-8 sm:py-10',
+              i % 2 === 1 && 'border-l border-white/10',
+              i >= 2 && 'border-t border-white/10 sm:border-t-0',
+              i > 0 && 'sm:border-l sm:border-white/10',
             ]}
             data-reveal
             style={`--reveal-delay:${i * 70}ms`}
           >
-            <p class="flex items-baseline gap-0.5 text-[clamp(2rem,4vw,2.9rem)] font-semibold leading-none tracking-tight text-fog">
+            <p class="flex items-baseline gap-0.5 text-[clamp(2.2rem,4.4vw,3.2rem)] font-semibold leading-none tracking-[-0.03em] text-white">
               <span data-count={String(s.target)} data-suffix={s.suffix}>{s.target}</span>
             </p>
-            <p class="mt-3 text-sm text-mist">{s.label}</p>
-            <p class="mt-1 font-mono text-[9px] uppercase tracking-[0.2em] text-dim">{s.en}</p>
+            <p class="mt-3 text-sm text-white/65">{s.label}</p>
+            <p class="mt-1 font-mono text-[9px] uppercase tracking-[0.2em] text-white/35">{s.en}</p>
           </div>
         ))
       }
     </div>
   </section>
 
-  <!-- ABOUT TEASER -->
   <section class="container-sadf py-12 sm:py-16">
-    <div class="grid items-center gap-14 lg:grid-cols-2">
+    <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-14">
       <div class="relative order-2 lg:order-1" data-reveal>
-        <div class="panel relative overflow-hidden p-8">
+        <div class="art-backdrop relative overflow-hidden rounded-[32px] border border-white/8 p-7 sm:p-9">
           <div class="pointer-events-none absolute inset-0 bp-grid-fine opacity-40"></div>
-          <div class="pointer-events-none absolute inset-0 radial-glow opacity-60"></div>
-          <div class="relative aspect-[4/3] text-accent/70">
+          <div class="relative aspect-[4/3] text-[#c9d6e6]/80">
             <AircraftArt variant="flying-wing" />
           </div>
-          <div class="relative mt-2 flex items-end justify-between border-t border-line/60 pt-4">
-            <p class="font-mono text-[9px] uppercase tracking-[0.18em] text-dim">KF-2WING · 二型飞翼</p>
-            <p class="font-mono text-[9px] uppercase tracking-[0.18em] text-dim">2026</p>
+          <div class="relative mt-3 flex items-end justify-between border-t border-white/10 pt-4">
+            <p class="font-mono text-[9px] uppercase tracking-[0.18em] text-white/40">KF-2WING · 二型飞翼</p>
+            <p class="font-mono text-[9px] uppercase tracking-[0.18em] text-white/40">2026</p>
           </div>
         </div>
-        <div class="absolute -right-3 -top-4 rounded-full border border-line bg-ink-900 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-mist shadow-glow">
+        <div class="absolute -right-2 -top-4 rounded-full border border-white/15 bg-[#0e1114] px-4 py-2 text-[11px] font-medium uppercase tracking-[0.16em] text-white/70 shadow-[0_16px_40px_-18px_rgba(0,0,0,0.9)] sm:-right-4">
           SINCE {site.founded}
         </div>
       </div>
@@ -192,14 +94,14 @@ const process = [
         <SectionHeading
           eyebrow="01 / ABOUT SADF"
           title="从一张草图开始，把飞机真正做出来。"
-          description="SADF 是辽宁科技大学的学生航模队。我们做 KT 板练习机、飞翼、图传平台，也做 CUADC 的载运方案。设计、制作、试飞、炸机、复盘，整条链路都由队员自己走一遍。"
+          description="SADF 是辽宁科技大学的学生社团。我们做 KT 板练习机、飞翼、图传平台，也做 CUADC 的载运方案。设计、制作、试飞、炸机、复盘，整条链路都由队员自己走一遍。"
         />
 
-        <figure class="mt-8 border-l-2 border-accent/60 pl-5" data-reveal style="--reveal-delay:80ms">
-          <blockquote class="text-lg leading-relaxed text-fog sm:text-xl">
+        <figure class="mt-8 border-l-2 border-accent pl-5" data-reveal style="--reveal-delay:80ms">
+          <blockquote class="text-lg leading-relaxed text-white sm:text-xl">
             “{site.mission}”
           </blockquote>
-          <figcaption class="mt-2 font-mono text-[10px] uppercase tracking-[0.16em] text-dim">
+          <figcaption class="mt-2 font-mono text-[10px] uppercase tracking-[0.16em] text-white/40">
             MISSION · {site.missionNote}
           </figcaption>
         </figure>
@@ -211,11 +113,11 @@ const process = [
               ['02', '摔了再改', '空飞一号空中解体，二号机就长出承力梁。失败必须变成下一条设计约束。'],
               ['03', '把日志留下', '每一次试飞、会议和搬迁都写进日志。队伍的历史，比奖状更可靠。'],
             ].map(([n, t, d]) => (
-              <div class="flex gap-5 border-t border-line/60 pt-5">
-                <span class="font-mono text-[11px] tracking-[0.16em] text-accent/70">{n}</span>
+              <div class="flex gap-5 border-t border-white/10 pt-5">
+                <span class="font-mono text-[11px] tracking-[0.16em] text-accent">{n}</span>
                 <div>
-                  <p class="text-sm font-medium text-fog">{t}</p>
-                  <p class="mt-1.5 text-[13px] leading-relaxed text-mist">{d}</p>
+                  <p class="text-sm font-medium text-white">{t}</p>
+                  <p class="mt-1.5 text-[13px] leading-relaxed text-white/55">{d}</p>
                 </div>
               </div>
             ))
@@ -225,49 +127,51 @@ const process = [
         <a href="/about" class="link-arrow mt-8" data-reveal style="--reveal-delay:180ms">
           关于 SADF 与我们的发展历程
           <svg viewBox="0 0 16 16" class="size-3.5" fill="none" aria-hidden="true">
-            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
           </svg>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- PROCESS -->
   <section class="container-sadf py-16 sm:py-24">
     <SectionHeading
       eyebrow="02 / HOW WE BUILD"
-      title="一架飞机，五道关。"
+      title={`一架飞机，${process.length} 道关。`}
       description="每一架 SADF 的飞行器都要走完这条链路。没有捷径，也不应该有。"
     />
 
-    <div class="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line/70 bg-line/50 sm:grid-cols-2 lg:grid-cols-5">
+    <div class="mt-12 grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
       {
         process.map((step, i) => (
-          <div class="group relative bg-ink-900/70 p-6 transition-colors hover:bg-ink-800/80" data-reveal style={`--reveal-delay:${i * 70}ms`}>
+          <div
+            class="group relative rounded-[22px] border border-white/8 bg-[#06080a] p-6 transition-all duration-200 hover:border-white/20 hover:bg-[#0a0d10]"
+            data-reveal
+            style={`--reveal-delay:${i * 70}ms`}
+          >
             <div class="flex items-center justify-between">
-              <span class="font-mono text-[11px] tracking-[0.18em] text-accent/70">{step.n}</span>
-              <span class="h-px w-8 bg-line transition-colors group-hover:bg-accent/40"></span>
+              <span class="font-mono text-[11px] tracking-[0.18em] text-accent">{step.n}</span>
+              <span class="h-px w-8 bg-white/15 transition-colors duration-200 group-hover:bg-white/40"></span>
             </div>
-            <h3 class="mt-6 text-base font-medium text-fog">{step.title}</h3>
-            <p class="mt-1 font-mono text-[9px] uppercase tracking-[0.16em] text-dim">{step.en}</p>
-            <p class="mt-4 text-[12px] leading-relaxed text-mist/85">{step.desc}</p>
+            <h3 class="mt-6 text-base font-semibold text-white">{step.title}</h3>
+            <p class="mt-1 font-mono text-[9px] uppercase tracking-[0.16em] text-white/35">{step.en}</p>
+            <p class="mt-4 text-[12px] leading-relaxed text-white/55">{step.desc}</p>
           </div>
         ))
       }
     </div>
   </section>
 
-  <!-- FLEET -->
   <section class="container-sadf py-12 sm:py-16">
     <SectionHeading
       eyebrow="03 / THE FLEET"
-      title="五架飞机，五种答案。"
-      description="从第一架空中解体的 KT 板机，到两次迭代的飞翼。每一架都对应一次真实的试飞与复盘。"
+      title={`${aircrafts.length} 架飞机，每一种答案。`}
+      description="从第一架空中解体的 KT 板机，到飞翼与穿越机。每一架都对应一次真实的试飞与复盘。"
       href="/aircraft"
       linkLabel="全部飞行器"
     />
 
-    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {
         featuredAircraft.map((a, i) => (
           <div data-reveal style={`--reveal-delay:${i * 80}ms`}>
@@ -278,59 +182,63 @@ const process = [
     </div>
   </section>
 
-  <!-- RACES -->
   <section class="container-sadf py-16 sm:py-24">
-    <div class="panel relative overflow-hidden">
-      <div class="pointer-events-none absolute inset-0 bp-grid opacity-40"></div>
-      <div class="pointer-events-none absolute -right-24 -top-24 size-[26rem] radial-glow opacity-50"></div>
+    <div class="relative overflow-hidden rounded-[32px] border border-white/8 bg-[#030404]">
+      <div class="pointer-events-none absolute inset-0 bp-grid opacity-50"></div>
+      <div class="pointer-events-none absolute -right-24 -top-24 size-[26rem] radial-glow opacity-60"></div>
 
-      <div class="relative grid gap-10 p-8 sm:p-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+      <div class="relative grid gap-10 p-7 sm:p-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
         <div data-reveal>
           <p class="mono-label flex items-center gap-3">
-            <span class="h-px w-8 bg-accent/60"></span>
+            <span class="size-1.5 rounded-full bg-accent"></span>
             04 / RACES &amp; MILESTONES
           </p>
-          <h2 class="display mt-4 text-[clamp(1.9rem,4vw,2.8rem)] text-fog">
+          <h2 class="display mt-4 text-[clamp(1.9rem,4vw,2.8rem)] text-white">
             第一次国赛，
             <br />
             我们输了。
           </h2>
-          <p class="mt-5 max-w-sm text-sm leading-relaxed text-mist">
+          <p class="mt-5 max-w-sm text-sm leading-relaxed text-white/55">
             2026 年 CUADC 因指挥混乱失利。这句话原样写进档案——因为下一次起飞，
             必须从承认它开始。
           </p>
           <div class="mt-8 flex items-baseline gap-3">
-            <span class="text-5xl font-semibold tracking-tight text-fog">7</span>
-            <span class="text-xs text-mist">条赛事与里程碑记录</span>
+            <span class="text-5xl font-semibold tracking-[-0.03em] text-white">{competitions.length}</span>
+            <span class="text-xs text-white/55">条赛事与里程碑记录</span>
           </div>
           <a href="/competitions" class="link-arrow mt-8">
             查看赛事与里程碑
             <svg viewBox="0 0 16 16" class="size-3.5" fill="none" aria-hidden="true">
-              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
             </svg>
           </a>
         </div>
 
-        <div class="space-y-px overflow-hidden rounded-xl border border-line/70 bg-line/40">
+        <div class="space-y-2">
           {
             latestMilestones.map((h, i) => (
-              <a href="/competitions" class="group flex items-start gap-5 bg-ink-900/80 p-5 transition-colors hover:bg-ink-800/80" data-reveal style={`--reveal-delay:${i * 80}ms`}>
-                <span class="w-20 shrink-0 font-mono text-[11px] tracking-[0.1em] text-dim">{h.date}</span>
+              <a
+                href="/competitions"
+                class="group flex items-start gap-5 rounded-[20px] border border-white/8 bg-[#07090b] p-5 transition-all duration-200 hover:border-white/20 hover:bg-[#0b0e11]"
+                data-reveal
+                style={`--reveal-delay:${i * 80}ms`}
+              >
+                <span class="w-20 shrink-0 font-mono text-[11px] tracking-[0.1em] text-white/40">{h.date}</span>
                 <div class="min-w-0 flex-1">
                   <div class="flex flex-wrap items-center gap-2">
                     <span class:list={[
                       'rounded-full border px-2.5 py-0.5 text-[11px]',
                       h.status === '已完成' && 'border-emerald-400/30 bg-emerald-400/10 text-emerald-300',
                       h.status === '已参赛' && 'border-brass/30 bg-brass/10 text-brass',
-                      h.status === '目标' && 'border-accent/30 bg-accent/10 text-accent',
+                      h.status === '目标' && 'border-accent/40 bg-accent/10 text-accent-soft',
                     ]}>{h.status}</span>
-                    <span class="font-mono text-[9px] uppercase tracking-[0.14em] text-dim">{h.level}</span>
+                    <span class="font-mono text-[9px] uppercase tracking-[0.14em] text-white/35">{h.level}</span>
                   </div>
-                  <p class="mt-2 text-sm text-fog">{h.short}</p>
-                  <p class="mt-1 truncate text-xs text-mist">{h.tasks.join(' · ')}</p>
+                  <p class="mt-2 text-sm text-white">{h.short}</p>
+                  <p class="mt-1 truncate text-xs text-white/50">{h.tasks.join(' · ')}</p>
                 </div>
-                <svg viewBox="0 0 16 16" class="mt-1 size-3.5 shrink-0 text-dim transition-transform group-hover:translate-x-0.5 group-hover:text-accent" fill="none" aria-hidden="true">
-                  <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+                <svg viewBox="0 0 16 16" class="mt-1 size-3.5 shrink-0 text-white/35 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-white" fill="none" aria-hidden="true">
+                  <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
                 </svg>
               </a>
             ))
@@ -340,7 +248,6 @@ const process = [
     </div>
   </section>
 
-  <!-- NEWS -->
   <section class="container-sadf py-12 sm:py-16">
     <SectionHeading
       eyebrow="05 / LOG BOOK"
@@ -350,31 +257,31 @@ const process = [
       linkLabel="全部日志"
     />
 
-    <div class="mt-10 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
+    <div class="mt-10 grid gap-5 lg:grid-cols-[1.2fr_0.8fr]">
       {
         lead && (
-          <a href={`/news/${lead.slug}`} class="group panel relative flex flex-col overflow-hidden p-0" data-reveal>
-            <div class="relative aspect-[16/9] overflow-hidden" style={`background: radial-gradient(110% 100% at 20% 0%, hsl(${lead.hue} 70% 55% / 0.18), transparent 60%), linear-gradient(180deg, rgba(10,19,34,0.5), rgba(4,7,13,0.9));`}>
-              <div class="absolute inset-0 bp-grid opacity-50"></div>
-              <div class="absolute inset-0 grid place-items-center text-accent/50">
-                <AircraftArt variant="fixed" showGrid={false} class="max-h-[70%] opacity-70" />
+          <a href={`/news/${lead.slug}`} class="group panel relative flex flex-col overflow-hidden rounded-[28px] p-0 transition-colors duration-200 hover:border-white/25" data-reveal>
+            <div class="art-backdrop relative aspect-[16/9] overflow-hidden">
+              <div class="absolute inset-0 bp-grid opacity-60"></div>
+              <div class="absolute inset-0 grid place-items-center text-[#c9d6e6]/60">
+                <AircraftArt variant="fixed" showGrid={false} class="max-h-[70%] opacity-80" />
               </div>
               <div class="absolute left-5 top-5 flex items-center gap-2">
-                <span class="rounded-full border border-accent/30 bg-accent/10 px-3 py-1 font-mono text-[10px] tracking-[0.14em] text-accent">{lead.category}</span>
-                <span class="rounded-full border border-line bg-ink-950/50 px-3 py-1 font-mono text-[10px] tracking-[0.14em] text-mist">FEATURED</span>
+                <span class="rounded-full border border-white/15 bg-black/40 px-3 py-1 text-[11px] font-medium text-white">{lead.category}</span>
+                <span class="rounded-full border border-white/10 bg-black/30 px-3 py-1 font-mono text-[10px] tracking-[0.14em] text-white/55">FEATURED</span>
               </div>
             </div>
             <div class="flex flex-1 flex-col p-6">
-              <p class="font-mono text-[10px] tracking-[0.16em] text-dim">
+              <p class="font-mono text-[10px] tracking-[0.16em] text-white/40">
                 {formatDate(lead.date)} · {lead.readingTime} READ
               </p>
-              <h3 class="mt-3 text-xl font-medium leading-snug text-fog transition-colors group-hover:text-accent sm:text-2xl">
+              <h3 class="mt-3 text-xl font-semibold leading-snug text-white transition-colors duration-200 group-hover:text-white/80 sm:text-2xl">
                 {lead.title}
               </h3>
-              <p class="mt-3 line-clamp-2 text-sm leading-relaxed text-mist">{lead.excerpt}</p>
+              <p class="mt-3 line-clamp-2 text-sm leading-relaxed text-white/55">{lead.excerpt}</p>
               <span class="link-arrow mt-6">阅读全文
                 <svg viewBox="0 0 16 16" class="size-3.5" fill="none" aria-hidden="true">
-                  <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
                 </svg>
               </span>
             </div>
@@ -382,18 +289,23 @@ const process = [
         )
       }
 
-      <div class="flex flex-col gap-6">
+      <div class="flex flex-col gap-5">
         {
           restNews.map((post, i) => (
-            <a href={`/news/${post.slug}`} class="group panel flex flex-1 flex-col justify-between p-6 transition-colors hover:border-accent/40" data-reveal style={`--reveal-delay:${(i + 1) * 70}ms`}>
+            <a
+              href={`/news/${post.slug}`}
+              class="group panel flex flex-1 flex-col justify-between rounded-[24px] p-6 transition-colors duration-200 hover:border-white/25"
+              data-reveal
+              style={`--reveal-delay:${(i + 1) * 70}ms`}
+            >
               <div class="flex items-center justify-between gap-3">
-                <span class="rounded-full border border-line px-2.5 py-0.5 font-mono text-[10px] tracking-[0.14em] text-mist">{post.category}</span>
-                <span class="font-mono text-[10px] tracking-[0.14em] text-dim">{formatDate(post.date)}</span>
+                <span class="rounded-full border border-white/12 px-2.5 py-0.5 text-[11px] text-white/60">{post.category}</span>
+                <span class="font-mono text-[10px] tracking-[0.14em] text-white/35">{formatDate(post.date)}</span>
               </div>
-              <h3 class="mt-4 text-base font-medium leading-snug text-fog transition-colors group-hover:text-accent">
+              <h3 class="mt-4 text-base font-semibold leading-snug text-white transition-colors duration-200 group-hover:text-white/80">
                 {post.title}
               </h3>
-              <p class="mt-2 line-clamp-2 text-[13px] leading-relaxed text-mist/85">{post.excerpt}</p>
+              <p class="mt-2 line-clamp-2 text-[13px] leading-relaxed text-white/50">{post.excerpt}</p>
             </a>
           ))
         }

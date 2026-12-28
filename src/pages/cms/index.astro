@@ -3,6 +3,7 @@ export const prerender = false;
 
 import { authRequired, isAuthenticated } from '../../lib/cms/auth';
 import { cmsStorage } from '../../lib/cms/config';
+import '@fontsource-variable/inter';
 import '../../../cms/ui/app.css';
 
 if (!(await isAuthenticated(Astro.cookies))) {

@@ -24,6 +24,7 @@ const memberFields = [
   { key: 'name', label: '姓名', type: 'string', required: true },
   { key: 'role', label: '职务 / 身份', type: 'string', required: true },
   { key: 'initials', label: '头像缩写', type: 'string', required: true, help: '2–3 个字母，如 CTX' },
+  { key: 'pilot', label: '飞手', type: 'boolean', help: '计入团队页飞手人数' },
   { key: 'hue', label: '色相', type: 'hue', help: '0–360，决定头像与光晕颜色' },
   { key: 'focus', label: '负责方向', type: 'string', help: '用 / 分隔，如：总体设计 / 飞手' },
   { key: 'grade', label: '年级', type: 'string' },
@@ -35,12 +36,20 @@ const departmentFields = [
   { key: 'name', label: '名称', type: 'string', required: true },
   { key: 'nameEn', label: '英文名', type: 'string', required: true },
   {
+    key: 'kind',
+    label: '类型',
+    type: 'select',
+    options: ['department', 'group'],
+    required: true,
+    help: 'department = 部门；group = 小组',
+  },
+  {
     key: 'parent',
     label: '归属',
     type: 'select',
-    options: ['cobot', 'team'],
+    options: ['team'],
     required: true,
-    help: 'cobot = 社团部门；team = 航模队小组',
+    help: 'team = 空飞研究社部门 / 小组',
   },
   { key: 'lead', label: '负责人', type: 'string', required: true },
   { key: 'leadLabel', label: '负责人称谓', type: 'string', required: true, help: '如 负责人 / 部长 / 成员' },
@@ -51,14 +60,6 @@ const departmentFields = [
   { key: 'skills', label: '技能标签', type: 'list', help: '一行一条' },
   { key: 'quota', label: '编制说明', type: 'string', required: true },
   { key: 'hue', label: '色相', type: 'hue' },
-];
-
-const orgUnitFields = [
-  { key: 'name', label: '部门名称', type: 'string', required: true },
-  { key: 'nameEn', label: '英文名', type: 'string', required: true },
-  { key: 'lead', label: '负责人', type: 'string', required: true },
-  { key: 'deputy', label: '副职', type: 'string' },
-  { key: 'note', label: '说明', type: 'string' },
 ];
 
 const orgGroupFields = [
@@ -275,29 +276,17 @@ export const collections = {
         key: 'org',
         label: '组织架构图',
         type: 'object',
-        help: '团队页顶部“两个组织，一套人马”的结构',
+        help: '团队页顶部“空飞研究社，一套人马”的结构',
         fields: [
           {
-            key: 'cobot',
-            label: 'Cobot 协作机器人社团',
-            type: 'object',
-            fields: [
-              { key: 'name', label: '名称', type: 'string', required: true },
-              { key: 'nameEn', label: '英文名', type: 'string' },
-              { key: 'note', label: '说明', type: 'string' },
-              { key: 'president', label: '社长', type: 'string', required: true },
-              { key: 'departments', label: '部门', type: 'objects', itemName: '部门', fields: orgUnitFields },
-            ],
-          },
-          {
             key: 'team',
-            label: '空飞研究航模队',
+            label: '空飞研究社',
             type: 'object',
             fields: [
               { key: 'name', label: '名称', type: 'string', required: true },
               { key: 'nameEn', label: '英文名', type: 'string' },
               { key: 'note', label: '说明', type: 'string' },
-              { key: 'captain', label: '队长', type: 'string', required: true },
+              { key: 'captain', label: '社长', type: 'string', required: true },
               { key: 'groups', label: '小组', type: 'objects', itemName: '小组', fields: orgGroupFields },
             ],
           },
@@ -329,7 +318,7 @@ export const collections = {
           { key: 'fullName', label: '全称', type: 'string', required: true },
           { key: 'fullNameEn', label: '英文全称', type: 'string' },
           { key: 'clubName', label: '社团简称', type: 'string' },
-          { key: 'teamName', label: '航模队名称', type: 'string' },
+          { key: 'teamName', label: '研究社名称', type: 'string' },
           { key: 'school', label: '学校', type: 'string', required: true },
           { key: 'shortDesc', label: '一句话介绍', type: 'text', rows: 3, required: true },
           { key: 'mission', label: '使命', type: 'text', rows: 3, help: '首页与关于页引用的那句话' },

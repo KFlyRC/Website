@@ -5,6 +5,11 @@ import SectionHeading from '../../components/SectionHeading.astro';
 import CtaBanner from '../../components/CtaBanner.astro';
 import { site } from '../../data/site';
 import { log } from '../../data/log';
+import { aircrafts } from '../../data/aircraft';
+import { departments } from '../../data/members';
+
+const departmentCount = departments.filter((d) => d.kind === 'department').length;
+const groupCount = departments.filter((d) => d.kind === 'group').length;
 
 const timeline = [
   {
@@ -41,25 +46,25 @@ const timeline = [
     year: '2026.06',
     title: '第一次飞控飞行',
     en: 'FIRST FLIGHT CONTROLLER',
-    text: '6 月 28 日，陈廷轩完成队内第一次成功的有飞控飞行。飞翼 KF-1WING 的两条舵效结论，直接进入二型设计。',
+    text: '6 月 28 日，陈庭轩完成队内第一次成功的有飞控飞行。飞翼 KF-1WING 的两条舵效结论，直接进入二型设计。',
   },
   {
     year: '2026.08',
-    title: '合并 Cobot，分设社团与航模队',
+    title: '合并 Cobot，分设社团与空飞研究社',
     en: 'MERGE & SPLIT',
-    text: '8 月 26 日，空飞研究社与没有旧社员留存的 Cobot 协作机器人合并；此后分为 Cobot 协作机器人社团与空飞研究航模队，并行运作，成为辽科大唯一一支航模队。',
+    text: '8 月 26 日，空飞研究社与没有旧社员留存的 Cobot 协作机器人合并；此后分为 Cobot 协作机器人社团与空飞研究社，并行运作，成为辽科大唯一一个航空类学生社团。',
   },
   {
     year: '2026.09',
     title: '注册答辩成功',
     en: 'REGISTERED',
-    text: '9 月 23 日，陈廷轩代表社团完成注册答辩，获得大成功。从被驳回走到这一天，用了将近一年。',
+    text: '9 月 23 日，陈庭轩代表社团完成注册答辩，获得大成功。从被驳回走到这一天，用了将近一年。',
   },
   {
     year: '2026.10',
     title: '百团大绽，第一次公开表演',
     en: 'FIRST SHOW',
-    text: '10 月 20 日，熊良玉组织航模队参加百团大绽。这是这支队伍第一次在操场上被看见。',
+    text: '10 月 20 日，熊良玉组织空飞研究社参加百团大绽。这是这支队伍第一次在操场上被看见。',
   },
 ];
 
@@ -96,11 +101,11 @@ const capabilities = [
 
 <BaseLayout
   title="关于我们"
-  description="SADF 空飞研究航模队：2025 年 9 月 27 日成立于辽宁科技大学。从晚自习的一张纸开始，自己设计、自己制作、自己试飞。"
+  description="SADF 空飞研究社：2025 年 9 月 27 日成立于辽宁科技大学。从晚自习的一张纸开始，自己设计、自己制作、自己试飞。"
 >
   <PageHero
     eyebrow="ABOUT SADF · 关于我们"
-    title="从晚自习的一张纸，到辽科大唯一一支航模队。"
+    title="从晚自习的一张纸，到辽科大唯一一个航空类学生社团。"
     description="2025 年 9 月 27 日，空飞研究社成立。没有场地、没有设备、没有先例，只有一群想把飞机真正做出来的人。"
     crumb="关于"
   />
@@ -149,8 +154,8 @@ const capabilities = [
 
         <div class="prose-sadf mt-8 max-w-2xl" data-reveal style="--reveal-delay:80ms">
           <p>
-            SADF（{site.fullName}，简称{site.clubName} / {site.teamName}）成立于 {site.founded} 年，
-            是{site.school}的一支学生航模队。我们的日常不是“玩模型”，而是把一架飞机从想法、图纸、
+            {site.fullName}(SADF)，简称{site.clubName}，成立于 {site.founded} 年，
+            是{site.school}的一支学生社团。我们的日常不是“玩模型”，而是把一架飞机从想法、图纸、
             材料、结构、动力、飞控一路做到外场试飞。
           </p>
           <p>
@@ -159,7 +164,7 @@ const capabilities = [
             也变成了下一架飞机的设计约束。
           </p>
           <p>
-            2026 年 8 月 26 日，空飞研究社与 Cobot 协作机器人合并；此后分为 Cobot 协作机器人社团与空飞研究航模队，并行运作，成为辽科大唯一一支航模队。
+            2026 年 8 月 26 日，空飞研究社与 Cobot 协作机器人合并；此后分为 Cobot 协作机器人社团与空飞研究社，并行运作，成为辽科大唯一一个航空类学生社团。
             9 月 23 日，注册答辩通过。10 月 20 日，我们在百团大绽完成了第一次公开表演。
           </p>
           <p>
@@ -180,8 +185,8 @@ const capabilities = [
                 ['成立日期', '2025.09.27'],
                 ['社团性质', '学术科技类'],
                 ['所在学校', site.school],
-                ['组织架构', '3 个部门 · 2 个小组'],
-                ['机型档案', '5 架'],
+                ['组织架构', `${departmentCount} 个部门 · ${groupCount} 个小组`],
+                ['机型档案', `${aircrafts.length} 架`],
                 ['历史日志', `${log.length} 条`],
                 ['工作室', '明理楼 34 号 302'],
               ].map(([k, v]) => (
@@ -211,7 +216,7 @@ const capabilities = [
     <div class="container-sadf relative">
       <SectionHeading
         eyebrow="02 / HISTORY"
-        title="一年，从一张纸到一支校队。"
+        title="一年，从一张纸到一个学生社团。"
         description="每一个节点都有日期、有名字、有代价。完整记录在历史日志里。"
         href="/news#chronicle"
         linkLabel="打开历史日志"
@@ -278,6 +283,6 @@ const capabilities = [
 
   <CtaBanner
     title="想参与下一架飞机的诞生吗？"
-    description="不管来自哪个专业，只要你愿意为一个具体的工程问题反复试到它成立，空飞研究航模队都有你的位置。"
+    description="不管来自哪个专业，只要你愿意为一个具体的工程问题反复试到它成立，空飞研究社都有你的位置。"
   />
 </BaseLayout>

@@ -23,15 +23,15 @@ const {
     {
       eyebrow && (
         <p class="mono-label flex items-center gap-3">
-          <span class="h-px w-8 bg-accent/60"></span>
+          <span class="size-1.5 rounded-full bg-accent"></span>
           {eyebrow}
         </p>
       )
     }
-    <h2 class="display mt-4 text-balance text-[clamp(1.9rem,4vw,2.9rem)] text-fog">{title}</h2>
+    <h2 class="display mt-4 text-balance text-[clamp(1.9rem,4vw,2.9rem)] text-white">{title}</h2>
     {
       description && (
-        <p class="mt-4 max-w-xl text-sm leading-relaxed text-mist">{description}</p>
+        <p class="mt-4 max-w-xl text-sm leading-relaxed text-white/55">{description}</p>
       )
     }
   </div>
@@ -44,7 +44,7 @@ const {
           <path
             d="M3 8h10M9 4l4 4-4 4"
             stroke="currentColor"
-            stroke-width="1.4"
+            stroke-width="1.5"
             stroke-linecap="round"
             stroke-linejoin="round"
           />

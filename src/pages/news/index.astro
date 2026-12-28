@@ -7,11 +7,14 @@ import { news, formatDate } from '../../data/news';
 import { log, logByMonth, logMonths } from '../../data/log';
 
 const [lead, ...rest] = news;
+const sortedLogDates = log.map((entry) => entry.date).sort();
+const firstLogDate = sortedLogDates.length > 0 ? formatDate(sortedLogDates[0]) : '—';
+const lastLogDate = sortedLogDates.length > 0 ? formatDate(sortedLogDates[sortedLogDates.length - 1]) : '—';
 const tagStyle: Record<string, string> = {
   试飞: 'border-emerald-400/30 bg-emerald-400/10 text-emerald-300',
   研发: 'border-accent/30 bg-accent/10 text-accent',
   组织: 'border-brass/30 bg-brass/10 text-brass',
-  活动: 'border-violet-400/30 bg-violet-400/10 text-violet-300',
+  活动: 'border-rose-400/30 bg-rose-400/10 text-rose-300',
   设备: 'border-sky-400/30 bg-sky-400/10 text-sky-300',
   其他: 'border-line bg-white/5 text-mist',
 };
@@ -19,7 +22,7 @@ const tagStyle: Record<string, string> = {
 
 <BaseLayout
   title="日志"
-  description="空飞研究航模队历史日志：从 2025 年 9 月 27 日成立，到 2026 年 10 月百团大绽，58 条试飞、会议与制作记录。"
+  description={`空飞研究社历史日志：${firstLogDate} — ${lastLogDate}，${log.length} 条试飞、会议与制作记录。`}
 >
   <PageHero
     eyebrow="LOG BOOK · 历史日志"
@@ -29,7 +32,7 @@ const tagStyle: Record<string, string> = {
   >
     <div class="mt-8 flex flex-wrap gap-2">
       <span class="chip !border-accent/30 !bg-accent/10 !text-accent">{log.length} 条编年记录</span>
-      <span class="chip">2025.09.27 — 2026.10.20</span>
+      <span class="chip">{firstLogDate} — {lastLogDate}</span>
       <span class="chip">{news.length} 篇深度记录</span>
     </div>
   </PageHero>
@@ -42,19 +45,16 @@ const tagStyle: Record<string, string> = {
           class="group panel relative grid overflow-hidden lg:grid-cols-[1.15fr_0.85fr]"
           data-reveal
         >
-          <div
-            class="relative min-h-[16rem] overflow-hidden"
-            style={`background: radial-gradient(100% 100% at 30% 0%, hsl(${lead.hue} 70% 55% / 0.2), transparent 62%), linear-gradient(160deg, rgba(10,19,34,0.6), rgba(4,7,13,0.9));`}
-          >
+          <div class="art-backdrop relative min-h-[16rem] overflow-hidden">
             <div class="absolute inset-0 bp-grid opacity-60"></div>
-            <div class="absolute inset-0 grid place-items-center text-accent/40">
+            <div class="absolute inset-0 grid place-items-center text-[#c9d6e6]/55">
               <AircraftArt variant="fixed" showGrid={false} class="max-h-[78%] opacity-80" />
             </div>
             <div class="absolute left-5 top-5 flex items-center gap-2">
-              <span class="rounded-full border border-accent/30 bg-accent/10 px-3 py-1 font-mono text-[10px] tracking-[0.14em] text-accent">
+              <span class="rounded-full border border-white/15 bg-black/40 px-3 py-1 text-[11px] font-medium text-white">
                 {lead.category}
               </span>
-              <span class="rounded-full border border-line bg-ink-950/50 px-3 py-1 font-mono text-[10px] tracking-[0.14em] text-mist">
+              <span class="rounded-full border border-white/10 bg-black/30 px-3 py-1 font-mono text-[10px] tracking-[0.14em] text-white/55">
                 FEATURED
               </span>
             </div>
@@ -124,7 +124,7 @@ const tagStyle: Record<string, string> = {
             CHRONICLE
           </p>
           <h2 class="display mt-4 text-[clamp(1.8rem,3.6vw,2.5rem)] text-fog">
-            58 条记录，
+            {log.length} 条记录，
             <br />
             一条不删。
           </h2>
@@ -136,8 +136,8 @@ const tagStyle: Record<string, string> = {
             {
               [
                 ['记录总数', `${log.length} 条`],
-                ['最早记录', '2025.09.27'],
-                ['最近记录', '2026.10.20'],
+                ['最早记录', firstLogDate],
+                ['最近记录', lastLogDate],
                 ['里程碑', `${log.filter((e) => e.milestone).length} 个`],
               ].map(([k, v]) => (
                 <div class="flex items-center justify-between gap-4 py-3">
@@ -164,7 +164,7 @@ const tagStyle: Record<string, string> = {
           {
             logMonths.map((month) => (
               <div class="mb-10 last:mb-0">
-                <div class="sticky top-[72px] z-10 -mx-1 flex items-baseline justify-between gap-4 border-b border-line/70 bg-ink-950/85 px-1 py-2.5 backdrop-blur-md">
+                <div class="sticky top-[76px] z-10 -mx-1 flex items-baseline justify-between gap-4 border-b border-line/70 bg-ink-950/85 px-1 py-2.5 backdrop-blur-md sm:top-[94px]">
                   <p class="font-mono text-sm tracking-[0.16em] text-fog">{month.replace('-', '.')}</p>
                   <p class="font-mono text-[9px] uppercase tracking-[0.16em] text-dim">
                     {logByMonth[month].length} ENTRIES

@@ -39,11 +39,13 @@ const faqs = [
 ];
 
 const formTracks = groups.map((g) => g.name);
+const departmentCount = groups.filter((g) => g.kind === 'department').length;
+const groupCount = groups.filter((g) => g.kind === 'group').length;
 ---
 
 <BaseLayout
   title="加入我们"
-  description="SADF 空飞研究航模队招新：不限专业、不限年级、不需要航模基础。了解报名流程、部门与小组、常见问题与联系方式。"
+  description="SADF 空飞研究社招新：不限专业、不限年级、不需要航模基础。了解报名流程、部门与小组、常见问题与联系方式。"
 >
   <PageHero
     eyebrow="JOIN SADF · 2026 秋季招新"
@@ -109,7 +111,7 @@ const formTracks = groups.map((g) => g.name);
           <span class="h-px w-8 bg-accent/60"></span>
           PROCESS
         </p>
-        <h2 class="display mt-4 text-[clamp(1.8rem,4vw,2.6rem)] text-fog">四步，加入 SADF</h2>
+        <h2 class="display mt-4 text-[clamp(1.8rem,4vw,2.6rem)] text-fog">{steps.length} 步，加入 SADF</h2>
       </div>
 
       <div class="mt-10 grid gap-px overflow-hidden rounded-2xl border border-line/70 bg-line/50 sm:grid-cols-2 lg:grid-cols-4">
@@ -135,7 +137,7 @@ const formTracks = groups.map((g) => g.name);
     <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between" data-reveal>
       <div>
         <p class="mono-label">TRACKS · 招募方向</p>
-        <h2 class="display mt-4 text-[clamp(1.8rem,4vw,2.6rem)] text-fog">三个部门、两个小组，选一个开始</h2>
+        <h2 class="display mt-4 text-[clamp(1.8rem,4vw,2.6rem)] text-fog">{departmentCount} 个部门、{groupCount} 个小组，选一个开始</h2>
       </div>
       <a href="/team" class="link-arrow">了解各组详情 →</a>
     </div>

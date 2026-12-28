@@ -6,6 +6,10 @@ import { competitions, competitionsByYear, competitionYears } from '../../data/c
 
 const raceCount = competitions.filter((c) => c.kind === '赛事' && c.status === '已参赛').length;
 const milestoneCount = competitions.filter((c) => c.kind === '里程碑').length;
+const targetSeason =
+  [...competitions]
+    .filter((c) => c.status === '目标')
+    .sort((a, b) => b.year - a.year)[0]?.year ?? '—';
 
 const statusStyle: Record<string, string> = {
   已完成: 'border-emerald-400/30 bg-emerald-400/10 text-emerald-300',
@@ -22,7 +26,7 @@ const levelStyle: Record<string, string> = {
 
 <BaseLayout
   title="赛事与里程碑"
-  description="SADF 空飞研究航模队赛事记录：2026 CUADC 限时载运空投参赛、2027 赛季目标，以及注册答辩、合并改组、首次成功试飞与百团大绽等里程碑。"
+  description="SADF 空飞研究社赛事记录：2026 CUADC 限时载运空投参赛、2027 赛季目标，以及注册答辩、合并改组、首次成功试飞与百团大绽等里程碑。"
 >
   <PageHero
     eyebrow="RACES & MILESTONES · 赛事与里程碑"
@@ -35,7 +39,7 @@ const levelStyle: Record<string, string> = {
         [
           ['国赛经历', `${raceCount}`, '次'],
           ['里程碑', `${milestoneCount}`, '项'],
-          ['目标赛季', '2027', '年'],
+          ['目标赛季', `${targetSeason}`, '年'],
         ].map(([k, v, u]) => (
           <div class="px-4 first:pl-0">
             <p class="font-mono text-[9px] uppercase tracking-[0.16em] text-dim">{k}</p>

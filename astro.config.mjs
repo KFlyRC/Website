@@ -1,6 +1,8 @@
 import { existsSync, readdirSync } from 'node:fs';
 
 import { defineConfig } from 'astro/config';
+import node from '@astrojs/node';
+import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 import vercel from '@astrojs/vercel';
@@ -13,11 +15,16 @@ const backupFiles = existsSync(backupDir)
       .map((file) => new URL(file, backupDir))
   : [];
 
+// Vercel 上使用 Vercel Adapter；本地构建使用 Node Adapter，避免 Windows 无符号链接权限时构建失败。
+const adapter = process.env.VERCEL
+  ? vercel({ excludeFiles: backupFiles })
+  : node({ mode: 'standalone' });
+
 // https://astro.build/config
 export default defineConfig({
   site: 'https://sadf.example.com',
-  integrations: [sitemap({ filter: (page) => !page.includes('/cms') })],
-  adapter: vercel({ excludeFiles: backupFiles }),
+  integrations: [react(), sitemap({ filter: (page) => !page.includes('/cms') })],
+  adapter,
   vite: {
     plugins: [tailwindcss()],
   },

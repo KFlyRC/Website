@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 900" role="img" aria-label="SADF KF-1WING 蓝图海报">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0c1a24"/>
+      <stop offset="0.5" stop-color="#061016"/>
+      <stop offset="1" stop-color="#020405"/>
+    </linearGradient>
+    <radialGradient id="cool" cx="0.5" cy="0.34" r="0.55">
+      <stop offset="0" stop-color="#b9d4eb" stop-opacity="0.34"/>
+      <stop offset="0.55" stop-color="#9ab6d0" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="red" cx="1" cy="1" r="0.72">
+      <stop offset="0" stop-color="#e5483f" stop-opacity="0.42"/>
+      <stop offset="0.55" stop-color="#e5483f" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.4" fill="#ffffff" fill-opacity="0.12"/>
+    </pattern>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#b9c9da"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="520" height="900" fill="url(#bg)"/>
+  <rect width="520" height="900" fill="url(#cool)"/>
+  <rect width="520" height="900" fill="url(#dots)" opacity="0.75"/>
+  <rect width="520" height="900" fill="url(#red)"/>
+
+  <g fill="none" stroke="#dbe8f5" stroke-opacity="0.18" stroke-width="1.2">
+    <circle cx="260" cy="420" r="84" stroke-dasharray="3 8"/>
+    <circle cx="260" cy="420" r="150" stroke-dasharray="2 10"/>
+    <circle cx="260" cy="420" r="226" stroke-dasharray="2 12"/>
+    <line x1="20" y1="420" x2="500" y2="420" stroke-dasharray="3 9"/>
+    <line x1="260" y1="94" x2="260" y2="746" stroke-dasharray="3 9"/>
+  </g>
+
+  <g fill="none" stroke="url(#line)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M260 212 L318 318 L462 470 L404 486 L312 442 L308 546 L348 630 L260 606 L172 630 L212 546 L208 442 L116 486 L58 470 L202 318 Z" fill="#dbe8f5" fill-opacity="0.07" stroke-width="2.6"/>
+    <path d="M260 212 L260 606" stroke-width="1.4" stroke-opacity="0.6" stroke-dasharray="5 7"/>
+    <path d="M318 318 L208 442 M202 318 L312 442" stroke-width="1.2" stroke-opacity="0.5"/>
+    <path d="M132 456 L208 430 M388 456 L312 430" stroke-width="1.2" stroke-opacity="0.45"/>
+    <circle cx="260" cy="212" r="9" stroke-width="2"/>
+    <path d="M236 552 L284 552 L276 592 L244 592 Z" stroke-width="1.8" stroke="#e5483f" stroke-opacity="0.9"/>
+    <path d="M192 348 L228 372 M328 348 L292 372" stroke-width="1" stroke-opacity="0.5"/>
+  </g>
+
+  <g fill="#e5483f">
+    <circle cx="260" cy="212" r="3.2"/>
+    <rect x="246" y="760" width="28" height="3" rx="1.5"/>
+  </g>
+
+  <g font-family="Inter, Arial, Helvetica, sans-serif" fill="#ffffff" text-anchor="middle">
+    <text x="260" y="806" font-size="42" font-weight="600" letter-spacing="-0.5">SADF</text>
+    <text x="260" y="836" font-size="11" font-weight="500" letter-spacing="4.2" fill="#ffffff" fill-opacity="0.55">KF-1WING · FLIGHT VEHICLE</text>
+  </g>
+
+  <g font-family="Inter, Arial, Helvetica, sans-serif" font-size="10" font-weight="500" letter-spacing="3.4" fill="#ffffff" fill-opacity="0.5">
+    <text x="30" y="42">EST. 2025</text>
+    <text x="490" y="42" text-anchor="end">USTL · SADF</text>
+    <text x="30" y="866">DESIGN · BUILD · FLY</text>
+    <text x="490" y="866" text-anchor="end">FIG. 01</text>
+  </g>
+</svg>

@@ -6,6 +6,7 @@ export type Member = {
   grade?: string;
   focus?: string;
   initials: string;
+  pilot?: boolean;
   hue: number;
   note?: string;
 };
@@ -14,7 +15,8 @@ export type Department = {
   id: string;
   name: string;
   nameEn: string;
-  parent: 'cobot' | 'team';
+  kind: 'department' | 'group';
+  parent: 'team';
   lead: string;
   leadLabel: string;
   deputy?: string;
@@ -42,13 +44,6 @@ export type OrgGroup = {
 };
 
 export type Org = {
-  cobot: {
-    name: string;
-    nameEn: string;
-    note: string;
-    president: string;
-    departments: OrgUnit[];
-  };
   team: {
     name: string;
     nameEn: string;

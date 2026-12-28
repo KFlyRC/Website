@@ -13,12 +13,12 @@ const counts = aircrafts.reduce<Record<string, number>>((acc, a) => {
 
 <BaseLayout
   title="飞行器档案"
-  description="SADF 机型档案：空飞一号、翔隼改、一型飞翼、二型飞翼与穿越机。每架飞机都有翼展、布局、动力组、试飞记录与设计复盘。"
+  description={`SADF 机型档案：共 ${aircrafts.length} 架飞机，覆盖${categories.join('、')}等类别。每架飞机都有翼展、布局、动力组、试飞记录与设计复盘。`}
 >
   <PageHero
     eyebrow="THE FLEET · 机型档案"
-    title="五架飞机，五次试飞。"
-    description="从第一架空中解体的 KT 板机，到两次迭代的飞翼。点开任意一架，查看它的参数、设计取舍与真实试飞记录。"
+    title={`${aircrafts.length} 架飞机，每一种答案。`}
+    description="从手工 KT 板机，到飞翼与穿越机。点开任意一架，查看它的参数、设计取舍与真实试飞记录。"
     crumb="飞行器"
   >
     <div class="mt-8 flex flex-wrap gap-2">
