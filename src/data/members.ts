@@ -7,7 +7,6 @@ export type Member = {
   focus?: string;
   initials: string;
   pilot?: boolean;
-  hue: number;
   note?: string;
 };
 
@@ -25,7 +24,6 @@ export type Department = {
   duties: string[];
   skills: string[];
   quota: string;
-  hue: number;
 };
 
 export type OrgUnit = {

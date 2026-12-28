@@ -3,6 +3,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import AircraftArt from '../../components/AircraftArt.astro';
 import { aircrafts } from '../../data/aircraft';
 import type { Aircraft } from '../../data/aircraft';
+import ChartHydrator from '../../components/ChartHydrator.astro';
+import { renderMarkdown } from '../../lib/markdown';
 
 export function getStaticPaths() {
   return aircrafts.map((aircraft) => ({
@@ -32,9 +34,36 @@ const dims =
     : undefined;
 
 const keySpecs = aircraft.specs.slice(0, 4);
+const siteUrl = Astro.site ?? new URL('https://sadf.mscaome.top');
+const aircraftUrl = new URL(`/aircraft/${aircraft.slug}/`, siteUrl).href;
+const organizationId = new URL('/#organization', siteUrl).href;
+const pageImage = new URL('/og.png', siteUrl).href;
 ---
 
-<BaseLayout title={`${aircraft.code} ${aircraft.name}`} description={`${aircraft.summary} 翼展、布局、动力组、试飞记录与设计复盘。`}>
+<BaseLayout
+  title={`${aircraft.code} ${aircraft.name}`}
+  description={`${aircraft.summary} 翼展、布局、动力组、试飞记录与设计复盘。`}
+  type="article"
+  section={`${aircraft.category} · ${aircraft.year}`}
+  breadcrumbs={[
+    { name: '首页', path: '/' },
+    { name: '飞行器档案', path: '/aircraft' },
+    { name: `${aircraft.code} ${aircraft.name}`, path: `/aircraft/${aircraft.slug}` },
+  ]}
+  schema={{
+    '@type': 'TechArticle',
+    '@id': `${aircraftUrl}#article`,
+    headline: `${aircraft.code} ${aircraft.name}`,
+    description: `${aircraft.summary} 翼展、布局、动力组、试飞记录与设计复盘。`,
+    url: aircraftUrl,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': aircraftUrl },
+    inLanguage: 'zh-CN',
+    articleSection: `${aircraft.category} · ${aircraft.year}`,
+    author: { '@id': organizationId },
+    publisher: { '@id': organizationId },
+    image: { '@type': 'ImageObject', url: pageImage, width: 1200, height: 630 },
+  }}
+>
   <section class="relative overflow-hidden pb-16 pt-28 sm:pt-36">
     <div class="pointer-events-none absolute inset-0 bp-grid opacity-60"></div>
     <div class="pointer-events-none absolute -right-32 -top-24 size-[42rem] rounded-full bg-[radial-gradient(circle,rgba(200,215,255,0.17),transparent_70%)] opacity-80"></div>
@@ -172,9 +201,7 @@ const keySpecs = aircraft.specs.slice(0, 4);
           <h2 class="mt-4 text-2xl font-medium tracking-tight text-fog">它为什么长这样</h2>
         </div>
 
-        <div class="prose-sadf mt-7" data-reveal style="--reveal-delay:80ms">
-          {aircraft.story.map((p) => <p>{p}</p>)}
-        </div>
+        <div class="prose-sadf mt-7" data-reveal style="--reveal-delay:80ms" set:html={renderMarkdown(aircraft.story.join('\n\n'))} />
 
         <div class="mt-12 grid gap-5 sm:grid-cols-3">
           {
@@ -227,4 +254,5 @@ const keySpecs = aircraft.specs.slice(0, 4);
       </a>
     </div>
   </section>
+  <ChartHydrator />
 </BaseLayout>

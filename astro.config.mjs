@@ -19,11 +19,20 @@ const backupFiles = existsSync(backupDir)
 const adapter = process.env.VERCEL
   ? vercel({ excludeFiles: backupFiles })
   : node({ mode: 'standalone' });
+const siteUrl = (process.env.SITE_URL ?? 'https://sadf.mscaome.top').replace(/\/+$/, '');
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://sadf.example.com',
-  integrations: [react(), sitemap({ filter: (page) => !page.includes('/cms') })],
+  site: siteUrl,
+  integrations: [
+    react(),
+    sitemap({
+      filter: (page) => {
+        const pathname = new URL(page).pathname;
+        return !pathname.startsWith('/cms') && !pathname.startsWith('/api') && pathname !== '/404' && pathname !== '/404.html';
+      },
+    }),
+  ],
   adapter,
   vite: {
     plugins: [tailwindcss()],

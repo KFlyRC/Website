@@ -1,4 +1,6 @@
 import { collections, collectionOrder, emptyFromFields, validateData } from '../schema.mjs';
+import { panguSpacing, renderMarkdown } from '../../src/lib/markdown';
+import { destroyMarkdownCharts, hydrateMarkdownCharts } from '../../src/lib/chart-hydrate';
 
 const $ = (selector) => document.querySelector(selector);
 const editor = $('#editor');
@@ -27,11 +29,13 @@ const state = {
   savedAt: null,
   sha: null,
   search: '',
-  preview: window.matchMedia('(min-width: 1181px)').matches,
+  preview: window.matchMedia('(min-width: 1480px)').matches,
   width: 'desktop',
   errors: [],
   counts: {},
 };
+
+let typoraState = null;
 
 const clone = (value) =>
   typeof structuredClone === 'function'
@@ -113,6 +117,7 @@ function bindStatic() {
   document.addEventListener('keydown', (event) => {
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 's') {
       event.preventDefault();
+      if (typoraState) closeTypora();
       if (state.dirty) save();
     }
   });
@@ -268,9 +273,9 @@ function scheduleListRefresh() {
 function refreshBarTitle() {
   const current = col();
   if (!current || current.kind !== 'array') return;
-  const heading = editor.querySelector('.item-bar h2');
+  const bar = editor.querySelector('.item-bar');
   const item = state.data[state.index];
-  if (heading && item) heading.textContent = current.title(item);
+  if (bar && item) bar.replaceWith(itemBar(current, item));
 }
 
 function renderList() {
@@ -367,8 +372,8 @@ function renderEditor() {
       }
       const currentItem = state.data[state.index];
       inner.append(itemBar(current, currentItem));
-      const form = el('div', { class: 'form' });
-      renderFields(current.fields, currentItem, form);
+      const form = el('div', { class: 'editor-form' });
+      renderSections(current.fields, currentItem, form, current.sections);
       inner.append(form);
     }
   } else {
@@ -380,8 +385,8 @@ function renderEditor() {
       ]),
     ]);
     inner.append(bar);
-    const form = el('div', { class: 'form' });
-    renderFields(current.fields, state.data, form);
+    const form = el('div', { class: 'editor-form' });
+    renderSections(current.fields, state.data, form, current.sections);
     inner.append(form);
   }
 
@@ -404,29 +409,123 @@ function itemBar(current, item) {
     current.kind === 'array'
       ? `第 ${String(state.index + 1).padStart(2, '0')} / ${String(state.data.length).padStart(2, '0')} 条`
       : '单条设置';
+  const badges = (current.badges ? current.badges(item) : []).filter(Boolean);
+  const chips = el('div', { class: 'item-chips' }, [
+    ...badges.map((badge, index) =>
+      el('span', { class: `item-chip${index === 0 ? ' accent' : ''}`, text: badge }),
+    ),
+    el('span', { class: 'item-file', text: current.file }),
+  ]);
   return el('div', { class: 'item-bar' }, [
-    el('div', {}, [
+    el('div', { class: 'item-bar-copy' }, [
       el('p', { class: 'item-kicker', text: `${position} · ${current.label}` }),
       el('h2', { text: current.title(item) }),
-      el('p', { class: 'file-path', text: current.file }),
+      chips,
     ]),
-    el('div', { class: 'item-actions' }, [
-      el('button', {
-        class: 'btn danger tiny',
-        type: 'button',
-        text: '删除',
-        onclick: deleteCurrent,
-      }),
-    ]),
+    current.kind === 'array'
+      ? el('div', { class: 'item-actions' }, [
+          el('button', {
+            class: 'btn danger tiny',
+            type: 'button',
+            text: '删除',
+            onclick: deleteCurrent,
+          }),
+        ])
+      : null,
   ]);
 }
 
 /* ---------- fields ---------- */
 
-function renderFields(fields, obj, container) {
-  for (const field of fields) {
-    renderField(field, obj, container);
+const WIDE_KEYS = new Set([
+  'title',
+  'name',
+  'summary',
+  'excerpt',
+  'role',
+  'tagline',
+  'shortDesc',
+  'mission',
+  'missionNote',
+  'description',
+  'note',
+]);
+
+function isWideField(field) {
+  if (field.wide === true) return true;
+  if (['object', 'objects', 'text', 'paragraphs', 'list'].includes(field.type)) return true;
+  return WIDE_KEYS.has(field.key);
+}
+
+function normalizeSections(fields, sections, nested = false) {
+  const byKey = new Map(fields.map((field) => [field.key, field]));
+  const used = new Set();
+  const groups = [];
+  for (const section of sections ?? []) {
+    const groupFields = (section.keys ?? section.fields ?? [])
+      .map((key) => byKey.get(key))
+      .filter(Boolean);
+    if (!groupFields.length) continue;
+    for (const field of groupFields) used.add(field.key);
+    groups.push({ title: section.title, description: section.description, fields: groupFields });
   }
+  const rest = fields.filter((field) => !used.has(field.key));
+  if (rest.length) {
+    groups.push({ title: nested ? '其他' : '其他设置', description: '', fields: rest });
+  }
+  return groups;
+}
+
+function renderSections(fields, obj, container, sections, nested = false) {
+  const groups = normalizeSections(fields, sections, nested);
+  if (!groups.length) return;
+
+  groups.forEach((group, index) => {
+    const node = el('section', { class: nested ? 'sub-section' : 'editor-section' });
+    if (nested) {
+      node.append(
+        el('div', { class: 'sub-section-head' }, [
+          el('h4', { text: group.title }),
+          group.description ? el('p', { class: 'sub-section-desc', text: group.description }) : null,
+        ]),
+      );
+    } else {
+      node.append(
+        el('div', { class: 'editor-section-head' }, [
+          el('span', { class: 'editor-section-index', text: String(index + 1).padStart(2, '0') }),
+          el('div', { class: 'editor-section-title' }, [
+            el('h3', { text: group.title }),
+            group.description ? el('p', { class: 'editor-section-desc', text: group.description }) : null,
+          ]),
+        ]),
+      );
+    }
+    const body = el('div', { class: nested ? 'sub-section-body' : 'editor-section-body' });
+    renderFields(group.fields, obj, body);
+    node.append(body);
+    container.append(node);
+  });
+}
+
+function renderFields(fields, obj, container) {
+  const grid = el('div', { class: 'field-grid' });
+  for (const field of fields) {
+    if (field.type === 'object' && Array.isArray(field.sections) && field.sections.length > 0) {
+      if (!obj[field.key] || typeof obj[field.key] !== 'object') {
+        obj[field.key] = emptyFromFields(field.fields);
+      }
+      const cell = el('div', { class: 'field-cell field-cell-wide' });
+      const nested = el('div', { class: 'nested-sections' });
+      renderSections(field.fields, obj[field.key], nested, field.sections, true);
+      cell.append(nested);
+      grid.append(cell);
+      continue;
+    }
+    const cell = el('div', { class: `field-cell${isWideField(field) ? ' field-cell-wide' : ''}` });
+    renderField(field, obj, cell);
+    grid.append(cell);
+  }
+  if (grid.childNodes.length > 0) container.append(grid);
 }
 
 function renderField(field, obj, container) {
@@ -460,20 +559,44 @@ function renderField(field, obj, container) {
   switch (field.type) {
     case 'text':
     case 'paragraphs': {
+      const isParagraphs = field.type === 'paragraphs';
       const textarea = el('textarea', {
         class: 'textarea',
-        rows: field.type === 'paragraphs' ? Math.max(7, (value || []).length * 2) : field.rows || 3,
+        rows: isParagraphs ? Math.max(7, (value || []).length * 2) : field.rows || 3,
+        spellcheck: isParagraphs ? 'false' : undefined,
       });
-      textarea.value =
-        field.type === 'paragraphs' ? (Array.isArray(value) ? value.join('\n\n') : value || '') : value || '';
-      textarea.addEventListener('input', () => {
-        obj[field.key] =
-          field.type === 'paragraphs'
-            ? textarea.value.split(/\n{2,}/).map((part) => part.trim()).filter(Boolean)
-            : textarea.value;
+      textarea.value = isParagraphs
+        ? Array.isArray(value)
+          ? value.join('\n\n')
+          : value || ''
+        : value || '';
+      const commit = (next) => {
+        if (typeof next === 'string') textarea.value = next;
+        obj[field.key] = isParagraphs
+          ? textarea.value.split(/\n{2,}/).map((part) => part.trim()).filter(Boolean)
+          : textarea.value;
         markDirty();
-      });
-      wrap.append(label, textarea, help);
+      };
+      textarea.addEventListener('input', () => commit());
+      if (isParagraphs) {
+        const bar = el('div', { class: 'typora-field-bar' }, [
+          el('span', { class: 'field-help', text: 'Markdown · 实时预览 · 大纲 · 专注模式' }),
+          el('button', {
+            class: 'btn tiny typora-launch',
+            type: 'button',
+            text: 'Typora 模式 ↗',
+            onclick: () =>
+              openTyporaEditor({
+                label: field.label,
+                value: textarea.value,
+                onChange: (markdown) => commit(markdown),
+              }),
+          }),
+        ]);
+        wrap.append(label, bar, textarea, help);
+      } else {
+        wrap.append(label, textarea, help);
+      }
       break;
     }
 
@@ -826,6 +949,344 @@ function reloadPreview() {
     frame.contentWindow.location.reload();
   } catch {
     updatePreview();
+  }
+}
+
+/* ---------- Typora-style Markdown editor ---------- */
+
+function openTyporaEditor({ label, value, onChange }) {
+  if (typoraState) return;
+
+  const overlay = el('div', { class: 'typora-overlay' });
+  const shell = el('div', { class: 'typora-shell', dataset: { mode: 'split' } });
+  const heading = el('div', { class: 'typora-heading' }, [
+    el('p', { class: 'typora-kicker', text: 'MARKDOWN · TYPORA MODE' }),
+    el('h2', { text: label || '编辑正文' }),
+  ]);
+  const stats = el('p', { class: 'typora-stats', text: '0 字' });
+  const viewToggle = el('div', { class: 'typora-view-toggle', role: 'group', 'aria-label': '编辑视图' });
+  const outlineList = el('div', { class: 'typora-outline-list' });
+  const outline = el('aside', { class: 'typora-outline' }, [
+    el('p', { class: 'typora-pane-label', text: 'OUTLINE · 大纲' }),
+    outlineList,
+  ]);
+  const source = el('textarea', {
+    class: 'typora-source',
+    spellcheck: 'false',
+    placeholder: '开始写作… 试试 Markdown：## 标题、**加粗**、> 引用、- 列表',
+    'aria-label': `${label || '正文'} Markdown 编辑器`,
+  });
+  source.value = value || '';
+  const preview = el('article', { class: 'typora-preview prose-sadf' });
+  const toolbar = el('div', {
+    class: 'typora-toolbar',
+    role: 'toolbar',
+    'aria-label': 'Markdown 格式工具',
+  });
+  const editorPane = el('section', { class: 'typora-editor-pane' }, [
+    toolbar,
+    el('div', { class: 'typora-source-wrap' }, [source]),
+  ]);
+  const previewPane = el('section', { class: 'typora-preview-pane' }, [
+    el('div', { class: 'typora-preview-bar' }, [
+      el('span', { class: 'typora-pane-label', text: 'LIVE PREVIEW · 实时预览' }),
+      el('span', { class: 'typora-pane-note', text: 'Markdown' }),
+    ]),
+    preview,
+  ]);
+  const body = el('div', { class: 'typora-body' }, [outline, editorPane, previewPane]);
+  const foot = el('footer', { class: 'typora-foot' }, [
+    el('span', { text: 'Ctrl/⌘ + B 加粗 · I 斜体 · K 链接 · S 保存并关闭' }),
+    el('span', { text: '盘古之白 · 分栏 · Chart.js · Ruby · Spoiler · Hint' }),
+  ]);
+  let chartTimer = 0;
+
+  const doneButton = el('button', {
+    class: 'btn primary typora-done',
+    type: 'button',
+    text: '完成',
+    onclick: () => closeTypora(),
+  });
+  const outlineButton = el('button', {
+    class: 'btn tiny typora-head-btn active',
+    type: 'button',
+    text: '大纲',
+    title: '显示 / 隐藏大纲',
+    onclick: () => {
+      shell.classList.toggle('hide-outline');
+      outlineButton.classList.toggle('active', !shell.classList.contains('hide-outline'));
+    },
+  });
+  const focusButton = el('button', {
+    class: 'btn tiny typora-head-btn',
+    type: 'button',
+    text: '专注',
+    title: '专注模式：隐藏大纲与工具栏',
+    onclick: () => {
+      shell.classList.toggle('is-focus');
+      focusButton.classList.toggle('active', shell.classList.contains('is-focus'));
+    },
+  });
+  const head = el('header', { class: 'typora-head' }, [
+    heading,
+    stats,
+    viewToggle,
+    outlineButton,
+    focusButton,
+    doneButton,
+  ]);
+
+  function setMode(mode) {
+    shell.dataset.mode = mode;
+    for (const button of viewToggle.querySelectorAll('button')) {
+      button.classList.toggle('active', button.dataset.mode === mode);
+    }
+    if (mode !== 'preview') {
+      requestAnimationFrame(() => source.focus());
+    }
+  }
+
+  for (const [mode, text] of [
+    ['split', '分栏'],
+    ['source', '源码'],
+    ['preview', '预览'],
+  ]) {
+    const button = el('button', { type: 'button', text, onclick: () => setMode(mode) });
+    button.dataset.mode = mode;
+    button.classList.toggle('active', mode === 'split');
+    viewToggle.append(button);
+  }
+
+  function updateStats(text) {
+    const chars = text.replace(/\s+/g, '').length;
+    const paragraphs = text.split(/\n{2,}/).filter((part) => part.trim()).length;
+    const minutes = chars > 0 ? Math.max(1, Math.ceil(chars / 450)) : 0;
+    stats.textContent = `${chars} 字 · ${paragraphs} 段 · 约 ${minutes} 分钟`;
+  }
+
+  function renderOutline() {
+    outlineList.innerHTML = '';
+    const headings = [...preview.querySelectorAll('h2, h3, h4')];
+    if (!headings.length) {
+      outlineList.append(
+        el('p', { class: 'typora-outline-empty', text: '用 ## / ### 写标题，这里会生成大纲。' }),
+      );
+      return;
+    }
+    for (const headingNode of headings) {
+      const level = Number(headingNode.tagName.slice(1));
+      const button = el('button', {
+        class: 'typora-outline-item',
+        type: 'button',
+        text: headingNode.textContent || '',
+        onclick: () => headingNode.scrollIntoView({ behavior: 'smooth', block: 'start' }),
+      });
+      button.style.paddingLeft = `${8 + Math.max(0, level - 2) * 14}px`;
+      outlineList.append(button);
+    }
+  }
+
+  function sync() {
+    const next = source.value;
+    if (typoraState && typoraState.onChange) typoraState.onChange(next);
+    const html = renderMarkdown(next);
+    destroyMarkdownCharts(preview);
+    preview.innerHTML =
+      html || '<p class="typora-empty">开始写作… 左侧输入 Markdown，右侧即时预览。</p>';
+    renderOutline();
+    updateStats(next);
+    clearTimeout(chartTimer);
+    chartTimer = window.setTimeout(() => {
+      if (typoraState) hydrateMarkdownCharts(preview);
+    }, 140);
+    if (typoraState) typoraState.chartTimer = chartTimer;
+  }
+
+  function applyWrap(before, after, placeholder) {
+    const start = source.selectionStart;
+    const end = source.selectionEnd;
+    const selected = source.value.slice(start, end) || placeholder;
+    const replacement = before + selected + after;
+    source.setRangeText(replacement, start, end, 'end');
+    const selectFrom = start + before.length;
+    source.focus();
+    source.setSelectionRange(selectFrom, selectFrom + selected.length);
+    sync();
+  }
+
+  function applyPrefix(prefix, numbered = false) {
+    const current = source.value;
+    const lineStart = current.lastIndexOf('\n', Math.max(0, source.selectionStart - 1)) + 1;
+    let lineEnd = current.indexOf('\n', source.selectionEnd);
+    if (lineEnd === -1) lineEnd = current.length;
+    const lines = current
+      .slice(lineStart, lineEnd)
+      .split('\n')
+      .map((line) => line.replace(/^\s*(#{1,6}\s+|>\s?|[-*+]\s+|\d+[.)]\s+)/, ''));
+    const next = lines.map((line, index) => (numbered ? `${index + 1}. ` : prefix) + line).join('\n');
+    source.setRangeText(next, lineStart, lineEnd, 'end');
+    source.focus();
+    source.setSelectionRange(lineStart, lineStart + next.length);
+    sync();
+  }
+
+  function applyPangu() {
+    const next = panguSpacing(source.value);
+    source.focus();
+    if (next === source.value) return;
+    source.value = next;
+    source.setSelectionRange(next.length, next.length);
+    sync();
+  }
+
+  const columnsTemplate = [':::column', '左侧内容', ':::', ':::column', '右侧内容', ':::'].join('\n');
+  const chartTemplate = JSON.stringify(
+    {
+      type: 'bar',
+      title: '数据标题',
+      labels: ['A', 'B', 'C'],
+      datasets: [{ label: '系列 1', data: [3, 5, 2] }],
+    },
+    null,
+    2,
+  );
+
+  const tools = [
+    { label: 'H2', title: '二级标题', action: () => applyPrefix('## ') },
+    { label: 'H3', title: '三级标题', action: () => applyPrefix('### ') },
+    { sep: true },
+    { label: 'Ruby', title: '文字上方注释：{文字|注音}', action: () => applyWrap('{', '|注音}', '文字') },
+    { label: '遮罩', title: '文字遮盖效果：||文字||', action: () => applyWrap('||', '||', '遮盖文字') },
+    { label: 'Hint', title: '悬浮注释：[文字]{提示内容}', action: () => applyWrap('[', ']{提示内容}', '文字') },
+    { label: '盘古', title: '盘古之白：在中英文与数字之间补空格', action: applyPangu },
+    { sep: true },
+    { label: 'B', title: '加粗 (Ctrl/⌘+B)', className: 'typora-tool-bold', action: () => applyWrap('**', '**', '加粗文字') },
+    { label: 'I', title: '斜体 (Ctrl/⌘+I)', className: 'typora-tool-italic', action: () => applyWrap('*', '*', '斜体文字') },
+    { label: 'S', title: '删除线', className: 'typora-tool-strike', action: () => applyWrap('~~', '~~', '删除文字') },
+    { sep: true },
+    { label: '引用', title: '引用', action: () => applyPrefix('> ') },
+    { label: '• 列表', title: '无序列表', action: () => applyPrefix('- ') },
+    { label: '1. 列表', title: '有序列表', action: () => applyPrefix('', true) },
+    { sep: true },
+    { label: '链接', title: '链接 (Ctrl/⌘+K)', action: () => applyWrap('[', '](https://)', '链接文字') },
+    { label: '图片', title: '图片', action: () => applyWrap('![', '](https://)', '图片说明') },
+    { label: '代码', title: '行内代码', action: () => applyWrap('`', '`', 'code') },
+    { label: '代码块', title: '代码块', action: () => applyWrap('\n\n```\n', '\n```\n\n', '代码') },
+    { label: '分隔线', title: '分隔线', action: () => applyWrap('\n\n---\n\n', '', '') },
+    { sep: true },
+    { label: '分栏', title: '两栏布局：:::columns', action: () => applyWrap('\n\n:::columns\n', '\n:::\n\n', columnsTemplate) },
+    { label: 'Chart', title: '插入 Chart.js 图表', action: () => applyWrap('\n\n```chart\n', '\n```\n\n', chartTemplate) },
+  ];
+
+  for (const tool of tools) {
+    if (tool.sep) {
+      toolbar.append(el('span', { class: 'typora-tool-sep' }));
+      continue;
+    }
+    toolbar.append(
+      el('button', {
+        class: `typora-tool${tool.className ? ` ${tool.className}` : ''}`,
+        type: 'button',
+        title: tool.title,
+        text: tool.label,
+        onclick: tool.action,
+      }),
+    );
+  }
+
+  source.addEventListener('input', sync);
+  source.addEventListener('keydown', (event) => {
+    const mod = event.metaKey || event.ctrlKey;
+    const key = event.key.toLowerCase();
+    if (mod && key === 'b') {
+      event.preventDefault();
+      applyWrap('**', '**', '加粗文字');
+      return;
+    }
+    if (mod && key === 'i') {
+      event.preventDefault();
+      applyWrap('*', '*', '斜体文字');
+      return;
+    }
+    if (mod && key === 'k') {
+      event.preventDefault();
+      applyWrap('[', '](https://)', '链接文字');
+      return;
+    }
+    if (event.key === 'Tab') {
+      event.preventDefault();
+      const start = source.selectionStart;
+      const end = source.selectionEnd;
+      source.setRangeText('  ', start, end, 'end');
+      source.focus();
+      sync();
+      return;
+    }
+    if (event.key === 'Enter' && !event.shiftKey && source.selectionStart === source.selectionEnd) {
+      const caret = source.selectionStart;
+      const before = source.value.slice(0, caret);
+      const lineStart = before.lastIndexOf('\n') + 1;
+      const line = before.slice(lineStart);
+      const match = /^(\s*)(>\s?|[-*+]\s+|\d+[.)]\s+)(.*)$/.exec(line);
+      if (!match) return;
+      event.preventDefault();
+      if (!match[3].trim()) {
+        source.setRangeText('', lineStart, caret, 'end');
+        source.focus();
+        sync();
+        return;
+      }
+      let prefix = match[2];
+      if (/^\d+/.test(prefix)) prefix = `${parseInt(prefix, 10) + 1}${prefix.replace(/^\d+/, '')}`;
+      source.setRangeText(`\n${match[1]}${prefix}`, caret, caret, 'end');
+      source.focus();
+      sync();
+    }
+  });
+
+  overlay.addEventListener('mousedown', (event) => {
+    if (event.target === overlay) closeTypora();
+  });
+  overlay.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeTypora();
+    }
+  });
+
+  shell.append(head, body, foot);
+  overlay.append(shell);
+  typoraState = {
+    overlay,
+    shell,
+    source,
+    preview,
+    outlineList,
+    stats,
+    onChange,
+    chartTimer: 0,
+    returnFocus: document.activeElement,
+  };
+  document.body.append(overlay);
+  document.body.classList.add('typora-open');
+  sync();
+  requestAnimationFrame(() => {
+    source.focus();
+    source.setSelectionRange(source.value.length, source.value.length);
+  });
+}
+
+function closeTypora() {
+  if (!typoraState) return;
+  const session = typoraState;
+  typoraState = null;
+  clearTimeout(session.chartTimer);
+  destroyMarkdownCharts(session.preview);
+  document.body.classList.remove('typora-open');
+  if (session.onChange) session.onChange(session.source.value);
+  session.overlay.remove();
+  if (session.returnFocus && typeof session.returnFocus.focus === 'function') {
+    session.returnFocus.focus();
   }
 }
 

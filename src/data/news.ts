@@ -11,7 +11,6 @@ export type NewsPost = {
   author: string;
   readingTime: string;
   featured?: boolean;
-  hue: number;
   body: string[];
   gallery?: string[];
 };

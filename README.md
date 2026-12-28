@@ -56,7 +56,10 @@ pnpm preview           # 预览构建结果（含 /cms 与 /api/cms）
 - 本地 `pnpm dev`：直接读写 `src/content/*.json`；未设置 `CMS_PASSWORD` 时免登录，保存前会备份到 `.cms-backups/`。
 - Vercel：必须配置 `CMS_PASSWORD`，通过 GitHub Contents API 提交到仓库并触发重新部署。
 - 线上环境变量：`CMS_PASSWORD`、`CMS_SESSION_SECRET`、`GITHUB_REPO`、`GITHUB_TOKEN`、`GITHUB_BRANCH`、`CMS_STORAGE`（说明见 `.env.example`）。
-- 编辑器界面与登录页已同步为新的深色点阵 + 圆角面板风格，功能与接口保持不变。
+- SEO 环境变量：`SITE_URL` 控制 canonical、sitemap、robots.txt 与 RSS 的站点绝对地址，默认值为 `https://sadf.mscaome.top`，可在 Vercel 中覆盖。
+- 编辑器界面与登录页已同步为新的深色点阵 + 圆角面板风格；内容按「文章信息 / 正文内容 / 发布设置」等分组卡片组织，条目顶部提供摘要标签与文件路径，预览面板按需展开。
+- 文章正文与机型「设计复盘」提供 Typora 风格 Markdown 编辑器：分栏实时预览、大纲、源码 / 预览切换、专注模式、格式工具栏与常用快捷键；保存后由 `src/lib/markdown.ts` 安全渲染为页面 HTML。
+- 编辑器扩展：Ruby 注音 `{文字|注音}`、Spoiler `||遮盖文字||`、悬浮 Hint `[文字]{提示内容}`、两栏 `:::columns`、Chart.js 图表（`chart` 代码块 + JSON）、盘古之白一键排版。
 
 ## 目录结构
 

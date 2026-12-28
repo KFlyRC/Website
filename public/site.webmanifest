@@ -1,0 +1,25 @@
+{
+  "name": "空飞研究社(SADF) · 辽宁科技大学",
+  "short_name": "空飞研究社",
+  "description": "辽宁科技大学空气动力学及飞行器设计与制造研究社(SADF)官方网站。",
+  "lang": "zh-CN",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0E1114",
+  "theme_color": "#0E1114",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "794x794",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/brand/favicon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

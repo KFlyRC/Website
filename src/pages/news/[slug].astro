@@ -2,8 +2,11 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AircraftArt from '../../components/AircraftArt.astro';
 import CtaBanner from '../../components/CtaBanner.astro';
+import ChartHydrator from '../../components/ChartHydrator.astro';
 import { news, formatDate } from '../../data/news';
 import type { NewsPost } from '../../data/news';
+import { site } from '../../data/site';
+import { renderMarkdown } from '../../lib/markdown';
 
 export function getStaticPaths() {
   return news.map((post) => ({
@@ -21,9 +24,40 @@ const next = news[(index + 1) % news.length];
 const others = news.filter((n) => n.slug !== post.slug).slice(0, 3);
 const artVariants = ['fixed', 'racer', 'multi', 'glider', 'flying-wing'] as const;
 const art = artVariants[index % artVariants.length];
+const siteUrl = Astro.site ?? new URL('https://sadf.mscaome.top');
+const articleUrl = new URL(`/news/${post.slug}/`, siteUrl).href;
+const organizationId = new URL('/#organization', siteUrl).href;
+const pageImage = new URL('/og.png', siteUrl).href;
 ---
 
-<BaseLayout title={post.title} description={post.excerpt}>
+<BaseLayout
+  title={post.title}
+  description={post.excerpt}
+  type="article"
+  author={`${site.clubName} · ${post.author}`}
+  section={post.category}
+  publishedTime={post.date}
+  breadcrumbs={[
+    { name: '首页', path: '/' },
+    { name: '日志', path: '/news' },
+    { name: post.title, path: `/news/${post.slug}` },
+  ]}
+  schema={{
+    '@type': 'BlogPosting',
+    '@id': `${articleUrl}#article`,
+    headline: post.title,
+    description: post.excerpt,
+    url: articleUrl,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': articleUrl },
+    datePublished: post.date,
+    dateModified: post.date,
+    inLanguage: 'zh-CN',
+    articleSection: post.category,
+    author: { '@type': 'Organization', name: `${site.clubName} · ${post.author}` },
+    publisher: { '@id': organizationId },
+    image: { '@type': 'ImageObject', url: pageImage, width: 1200, height: 630 },
+  }}
+>
   <article>
     <header class="relative overflow-hidden pb-10 pt-28 sm:pt-36">
       <div class="pointer-events-none absolute inset-0 bp-grid opacity-60"></div>
@@ -94,11 +128,7 @@ const art = artVariants[index % artVariants.length];
     <div class="container-sadf py-14 sm:py-20">
       <div class="grid gap-14 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-20">
         <div>
-          <div class="prose-sadf max-w-3xl">
-            {post.body.map((paragraph, i) => (
-              <p class={i === 0 ? 'text-lg text-fog/90' : ''}>{paragraph}</p>
-            ))}
-          </div>
+          <div class="prose-sadf prose-lead max-w-3xl" set:html={renderMarkdown(post.body.join('\n\n'))} />
 
           {
             post.gallery && post.gallery.length > 0 && (
@@ -208,4 +238,5 @@ const art = artVariants[index % artVariants.length];
     title="想亲手写下下一段飞行日志？"
     description="SADF 招新面向所有年级与专业。带着好奇心过来，剩下的我们一起学。"
   />
+  <ChartHydrator />
 </BaseLayout>

@@ -20,7 +20,6 @@ export type Aircraft = {
   tagline: string;
   summary: string;
   art: 'fixed' | 'racer' | 'multi' | 'flying-wing' | 'glider' | 'ornithopter';
-  hue: number;
   specs: Spec[];
   highlights: { title: string; text: string }[];
   story: string[];

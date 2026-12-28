@@ -46,6 +46,14 @@ const groupCount = groups.filter((g) => g.kind === 'group').length;
 <BaseLayout
   title="加入我们"
   description="SADF 空飞研究社招新：不限专业、不限年级、不需要航模基础。了解报名流程、部门与小组、常见问题与联系方式。"
+  schema={{
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.q,
+      acceptedAnswer: { '@type': 'Answer', text: faq.a },
+    })),
+  }}
 >
   <PageHero
     eyebrow="JOIN SADF · 2026 秋季招新"

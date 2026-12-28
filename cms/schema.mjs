@@ -25,7 +25,6 @@ const memberFields = [
   { key: 'role', label: '职务 / 身份', type: 'string', required: true },
   { key: 'initials', label: '头像缩写', type: 'string', required: true, help: '2–3 个字母，如 CTX' },
   { key: 'pilot', label: '飞手', type: 'boolean', help: '计入团队页飞手人数' },
-  { key: 'hue', label: '色相', type: 'hue', help: '0–360，决定头像与光晕颜色' },
   { key: 'focus', label: '负责方向', type: 'string', help: '用 / 分隔，如：总体设计 / 飞手' },
   { key: 'grade', label: '年级', type: 'string' },
   { key: 'note', label: '说明', type: 'text', rows: 3, help: '只写有据可查的事实与时间' },
@@ -59,7 +58,6 @@ const departmentFields = [
   { key: 'duties', label: '职责', type: 'list', help: '一行一条' },
   { key: 'skills', label: '技能标签', type: 'list', help: '一行一条' },
   { key: 'quota', label: '编制说明', type: 'string', required: true },
-  { key: 'hue', label: '色相', type: 'hue' },
 ];
 
 const orgGroupFields = [
@@ -81,6 +79,11 @@ export const collections = {
     addLabel: '新增记录',
     title: (item) => item.text || '（空记录）',
     subtitle: (item) => `${item.date || '未填日期'} · ${item.tag || '未分类'}${item.milestone ? ' · 里程碑' : ''}`,
+    badges: (item) => [item.date || '未填日期', item.tag || '未分类', item.milestone ? '里程碑' : null].filter(Boolean),
+    sections: [
+      { title: '日志内容', description: '保持原始日志口吻：时间 + 发生了什么。', keys: ['text'] },
+      { title: '归档信息', description: '日期、分类与里程碑标记；保存后按日期自动排序。', keys: ['date', 'tag', 'milestone'] },
+    ],
     preview: () => '/news#chronicle',
     sortOnSave: (items) =>
       [...items].sort((a, b) => String(a.date).localeCompare(String(b.date))),
@@ -112,10 +115,16 @@ export const collections = {
     icon: '✎',
     kind: 'array',
     file: 'src/content/news.json',
-    hint: '每篇文章生成一个详情页 /news/<slug>。正文按段落编辑，段落之间空一行。',
+    hint: '每篇文章生成一个详情页 /news/<slug>。正文支持 Markdown，推荐点「Typora 模式」分栏实时预览。',
     addLabel: '新增文章',
     title: (item) => item.title || '（未命名文章）',
     subtitle: (item) => `${item.date || '未填日期'} · ${item.category || '未分类'} · ${item.author || '未署名'}`,
+    badges: (item) => [item.category || '未分类', item.date || '未填日期', item.featured ? '首页推荐' : null].filter(Boolean),
+    sections: [
+      { title: '文章信息', description: '标题与摘要会出现在列表、分享卡片和搜索结果中。', keys: ['title', 'excerpt'] },
+      { title: '正文内容', description: 'Markdown 正文与图注；推荐使用 Typora 模式分栏实时预览。', keys: ['body', 'gallery'] },
+      { title: '发布设置', description: '链接标识、日期、分类、署名与阅读时长。', keys: ['slug', 'date', 'category', 'author', 'readingTime', 'featured'] },
+    ],
     preview: (item) => (item.slug ? `/news/${item.slug}` : '/news'),
     sortOnSave: (items) =>
       [...items].sort((a, b) => String(b.date).localeCompare(String(a.date))),
@@ -127,7 +136,6 @@ export const collections = {
       category: '测试',
       author: '运营部',
       readingTime: '4 min',
-      hue: 190,
       body: [''],
       gallery: [],
     }),
@@ -137,6 +145,7 @@ export const collections = {
         label: '链接标识',
         type: 'slug',
         required: true,
+        wide: true,
         help: '小写字母、数字与连字符；生成 /news/<slug>，发布后尽量不要改。',
       },
       { key: 'title', label: '标题', type: 'string', required: true },
@@ -145,14 +154,13 @@ export const collections = {
       { key: 'category', label: '分类', type: 'select', options: NEWS_CATEGORIES, required: true },
       { key: 'author', label: '署名', type: 'string', required: true, help: '如 运营部 / 研发部 / 空指部' },
       { key: 'readingTime', label: '阅读时长', type: 'string', help: '如 4 min' },
-      { key: 'hue', label: '色相', type: 'hue', help: '详情页光晕与配图颜色' },
       { key: 'featured', label: '首页推荐', type: 'boolean' },
       {
         key: 'body',
         label: '正文',
         type: 'paragraphs',
         required: true,
-        help: '每段之间空一行。建议 4–8 段，先讲事实，再讲判断。',
+        help: '每段之间空一行；支持 Markdown 标题、强调、引用、列表、链接与代码块，推荐使用 Typora 模式编辑。',
       },
       {
         key: 'gallery',
@@ -174,6 +182,11 @@ export const collections = {
     addLabel: '新增机型',
     title: (item) => `${item.code || '未编号'} · ${item.name || '未命名'}`,
     subtitle: (item) => `${item.category || '未分类'} · ${item.status || '未填状态'} · ${item.year || ''}`,
+    badges: (item) => [item.category || '未分类', item.status || '未填状态', item.year ? String(item.year) : null, item.code || null].filter(Boolean),
+    sections: [
+      { title: '基本信息', description: '型号、名称、定位与详情页首屏文案。', keys: ['name', 'code', 'nameEn', 'slug', 'category', 'status', 'year', 'art', 'role', 'tagline', 'summary'] },
+      { title: '设计资料', description: '设计要点、设计复盘、参数表与试飞记录。', keys: ['highlights', 'story', 'specs', 'flightLog'] },
+    ],
     preview: (item) => (item.slug ? `/aircraft/${item.slug}` : '/aircraft'),
     sortOnSave: null,
     make: () => ({
@@ -188,7 +201,6 @@ export const collections = {
       tagline: '',
       summary: '',
       art: 'fixed',
-      hue: 200,
       specs: [],
       highlights: [],
       story: [],
@@ -205,8 +217,7 @@ export const collections = {
       { key: 'role', label: '定位', type: 'string', required: true, help: '一句话说明它是什么，如 飞翼布局验证机' },
       { key: 'tagline', label: '标题句', type: 'string', required: true, help: '详情页大标题下的一句话' },
       { key: 'summary', label: '摘要', type: 'text', rows: 3, required: true },
-      { key: 'art', label: '示意图', type: 'select', options: AIRCRAFT_ART, help: '蓝图 SVG 的机型轮廓' },
-      { key: 'hue', label: '色相', type: 'hue' },
+      { key: 'art', label: '示意图', type: 'select', options: AIRCRAFT_ART, wide: true, help: '蓝图 SVG 的机型轮廓' },
       { key: 'specs', label: '参数表', type: 'objects', itemName: '参数', fields: [
         { key: 'label', label: '名称', type: 'string', required: true },
         { key: 'value', label: '数值', type: 'string', required: true },
@@ -216,7 +227,7 @@ export const collections = {
         { key: 'title', label: '小标题', type: 'string', required: true },
         { key: 'text', label: '说明', type: 'text', rows: 3, required: true },
       ] },
-      { key: 'story', label: '设计复盘', type: 'paragraphs', help: '每段之间空一行。' },
+      { key: 'story', label: '设计复盘', type: 'paragraphs', help: '每段之间空一行；支持 Markdown，推荐使用 Typora 模式编辑。' },
       { key: 'flightLog', label: '试飞记录', type: 'objects', itemName: '记录', fields: [
         { key: 'label', label: '节点', type: 'string', required: true },
         { key: 'value', label: '内容', type: 'string', required: true },
@@ -235,6 +246,12 @@ export const collections = {
     addLabel: '新增条目',
     title: (item) => item.name || '（未命名条目）',
     subtitle: (item) => `${item.date || ''} · ${item.kind || ''} · ${item.level || ''} · ${item.status || ''}`,
+    badges: (item) => [item.kind || '未分类', item.level || '未分级', item.status || '未填状态', item.date || null].filter(Boolean),
+    sections: [
+      { title: '赛事 / 里程碑', description: '名称、短名与说明。', keys: ['name', 'short', 'note'] },
+      { title: '分类与时间', description: '年份、日期、类型、级别与当前状态。', keys: ['year', 'date', 'kind', 'level', 'status'] },
+      { title: '任务关键词', description: '展示在卡片与详情中的任务标签。', keys: ['tasks'] },
+    ],
     preview: () => '/competitions',
     sortOnSave: (items) =>
       [...items].sort((a, b) => String(b.date).localeCompare(String(a.date))),
@@ -270,18 +287,28 @@ export const collections = {
     kind: 'object',
     file: 'src/content/members.json',
     hint: '组织架构图、核心成员、部门与小组、外援共用这一份数据。',
+    sections: [
+      { title: '组织架构', description: '团队页顶部“空飞研究社，一套人马”的组织卡片与社长信息。', keys: ['org'] },
+      { title: '核心成员', description: '团队页核心成员卡片；打开“飞手”会计入团队页飞手人数。', keys: ['leadership'] },
+      { title: '部门与小组', description: '招新与团队页共用的部门 / 小组档案。', keys: ['departments'] },
+      { title: '外援、支持与曾任', description: '外援与支持者名单。', keys: ['supporters'] },
+    ],
     preview: () => '/team',
     fields: [
       {
         key: 'org',
         label: '组织架构图',
         type: 'object',
-        help: '团队页顶部“空飞研究社，一套人马”的结构',
+        sections: [{ title: '空飞研究社', keys: ['team'] }],
         fields: [
           {
             key: 'team',
             label: '空飞研究社',
             type: 'object',
+            sections: [
+              { title: '基本信息', keys: ['name', 'nameEn', 'captain', 'note'] },
+              { title: '小组', keys: ['groups'] },
+            ],
             fields: [
               { key: 'name', label: '名称', type: 'string', required: true },
               { key: 'nameEn', label: '英文名', type: 'string' },
@@ -306,6 +333,11 @@ export const collections = {
     kind: 'object',
     file: 'src/content/site.json',
     hint: '品牌名称、使命、联系方式与导航。统计数字由日志 / 机型 / 部门数量自动计算。',
+    sections: [
+      { title: '品牌与介绍', description: '站点名称、简介、使命与 SEO 信息。', keys: ['site'] },
+      { title: '导航', description: '顶部与底部导航链接。', keys: ['nav'] },
+      { title: '关键词', description: '首页跑马灯与 SEO 关键词。', keys: ['keywords'] },
+    ],
     preview: () => '/',
     fields: [
       {
@@ -313,6 +345,12 @@ export const collections = {
         label: '基本信息',
         type: 'object',
         required: true,
+        sections: [
+          { title: '品牌标识', keys: ['name', 'fullName', 'fullNameEn', 'clubName', 'teamName', 'school', 'founded'] },
+          { title: '介绍与使命', keys: ['shortDesc', 'mission', 'missionNote', 'description'] },
+          { title: '联系方式与地点', keys: ['email', 'emailNote', 'qqGroup', 'location', 'locationNote', 'icp'] },
+          { title: '站内链接', keys: ['socials'] },
+        ],
         fields: [
           { key: 'name', label: '简称', type: 'string', required: true },
           { key: 'fullName', label: '全称', type: 'string', required: true },
